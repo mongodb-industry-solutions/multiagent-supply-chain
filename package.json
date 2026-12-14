@@ -43,14 +43,14 @@
     "@leafygreen-ui/text-input": "^14.0.13",
     "@leafygreen-ui/typography": "^20.1.9",
     "@mui/material": "^7.1.1",
-    "bson": "^6.10.4",
+    "bson": "^7.3.4",
     "dotenv": "^16.5.0",
     "execa": "^9.6.0",
     "glob": "^10.5.0",
     "leaflet": "^1.9.4",
-    "mongodb": "^6.17.0",
-    "npm": "^11.21.0",
+    "mongodb": "^7.10.0",
     "next": "^15.5.28",
+    "npm": "^11.21.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "react-leaflet": "^5.0.0"
@@ -67,6 +67,7 @@
   "overrides": {
     "sharp": "0.35.4",
     "postcss": "8.5.18",
-    "brace-expansion@2": "2.1.6"
+    "brace-expansion@2": "2.1.6",
+    "mongodb": "$mongodb"
   }
 }
