@@ -65,7 +65,7 @@
   "overrides": {
     "sharp": "^0.35.5",
     "postcss": "^8.5.23",
-    "brace-expansion@2": "2.1.6",
+    "brace-expansion@2": "^2.1.8",
     "mongodb": "$mongodb"
   }
 }
