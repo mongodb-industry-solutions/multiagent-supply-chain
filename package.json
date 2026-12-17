@@ -63,8 +63,8 @@
     "tailwindcss": "^4"
   },
   "overrides": {
-    "sharp": "0.35.4",
-    "postcss": "8.5.18",
+    "sharp": "^0.35.5",
+    "postcss": "^8.5.23",
     "brace-expansion@2": "2.1.6",
     "mongodb": "$mongodb"
   }
