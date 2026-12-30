@@ -2,24 +2,22 @@ import { useState, useCallback } from "react";
 import { callRiskAnalysisAgent } from "@/lib/api/agent";
 
 const WEATHER_PRONE_STATES = new Set([
-  "FL",
+  "CO",
+  "TN",
+  "IN",
   "TX",
-  "CA",
-  "LA",
-  "MS",
-  "AL",
-  "GA",
-  "SC",
-  "NC",
   "AZ",
-  "NM",
+  "GA",
+  "NC",
 ]);
+
+const EXTREME_THERMAL_STATES = new Set(["AZ", "TX", "TN", "CO", "GA"]);
 
 const FACTOR_KEYS = [
   "carrierReliability",
   "routeComplexity",
   "weatherPatterns",
-  "borderCrossing",
+  "coldChainExcursion",
 ];
 
 const clamp01 = (value) => Math.max(0, Math.min(1, Number(value) || 0));
@@ -36,35 +34,28 @@ const deriveCarrierReliability = (routeData) => {
   const rawScore = routeData?.reliability_score;
   const normalized =
     typeof rawScore === "number"
-      ? rawScore > 1
+      ? rawScore > 10
         ? clamp01(rawScore / 100)
-        : clamp01(rawScore)
+        : rawScore > 1
+          ? clamp01(rawScore / 10)
+          : clamp01(rawScore)
       : 0.7;
   return {
     score: clamp01(1 - normalized),
     detail: rawScore
-      ? `Carrier reliability score ${normalized.toFixed(2)} → risk ${
-          1 - normalized
-        }`
+      ? `Carrier reliability ${(normalized * 100).toFixed(0)}% → risk ${((1 - normalized) * 100).toFixed(0)}%`
       : "No carrier reliability score provided; assuming moderate risk",
   };
 };
 
 const deriveRouteComplexity = (routeData) => {
-  const transitHours = routeData?.time_hours ?? 48;
-  const durationRisk = clamp01(transitHours / 96);
-  const originCountry = routeData?.route?.origin?.country;
-  const destinationCountry = routeData?.route?.destination?.country;
-  const crossBorder =
-    originCountry &&
-    destinationCountry &&
-    originCountry.toLowerCase() !== destinationCountry.toLowerCase();
-  const score = clamp01(durationRisk * 0.7 + (crossBorder ? 0.2 : 0));
+  const transitHours = routeData?.time_hours ?? 24;
+  const durationRisk = clamp01(transitHours / 48);
+  const isAir = routeData?.carrierType === "air";
+  const score = clamp01(durationRisk * 0.7 + (isAir ? 0.15 : 0.1));
   return {
     score,
-    detail: `Transit duration ${transitHours}h${
-      crossBorder ? " + international border" : ""
-    }`,
+    detail: `Domestic corridor transit ${transitHours}h (${isAir ? "air cargo transfer + tarmac ULD" : "direct highway lane"})`,
   };
 };
 
@@ -74,28 +65,32 @@ const deriveWeatherRisk = (routeData) => {
   const riskRegion =
     (originState && WEATHER_PRONE_STATES.has(originState)) ||
     (destinationState && WEATHER_PRONE_STATES.has(destinationState));
-  const score = clamp01(riskRegion ? 0.65 : 0.35);
+  const score = clamp01(riskRegion ? 0.58 : 0.3);
   return {
     score,
     detail: riskRegion
-      ? "Route touches weather-prone region"
-      : "No extreme-weather states detected",
+      ? `Corridor intersects active seasonal weather states (${[originState, destinationState].filter(Boolean).join(" → ")})`
+      : "Moderate seasonal weather exposure",
   };
 };
 
-const deriveBorderRisk = (routeData) => {
-  const originCountry = routeData?.route?.origin?.country;
-  const destinationCountry = routeData?.route?.destination?.country;
-  const crossBorder =
-    originCountry &&
-    destinationCountry &&
-    originCountry.toLowerCase() !== destinationCountry.toLowerCase();
-  const score = clamp01(crossBorder ? 0.7 : 0.25);
+const deriveColdChainRisk = (routeData) => {
+  const isColdChain = routeData?.product?.storage === "coldChain";
+  const originState = routeData?.route?.origin?.state;
+  const destinationState = routeData?.route?.destination?.state;
+  const extremeThermal =
+    (originState && EXTREME_THERMAL_STATES.has(originState)) ||
+    (destinationState && EXTREME_THERMAL_STATES.has(destinationState));
+  const tempCompliance = routeData?.temperature_compliance_rate;
+  const baseRisk = isColdChain ? 0.48 : 0.18;
+  const thermalAdjustment = extremeThermal ? 0.15 : 0;
+  const carrierCredit = typeof tempCompliance === "number" && tempCompliance >= 0.99 ? -0.18 : 0;
+  const score = clamp01(baseRisk + thermalAdjustment + carrierCredit);
   return {
     score,
-    detail: crossBorder
-      ? `Cross-border shipment ${originCountry} → ${destinationCountry}`
-      : "Domestic shipment",
+    detail: isColdChain
+      ? `2–8 °C cold-chain cargo${extremeThermal ? " through extreme ambient-temp corridor" : ""}${typeof tempCompliance === "number" ? ` (carrier ${(tempCompliance * 100).toFixed(1)}% thermal compliance)` : ""}`
+      : "15–25 °C ambient pharmaceutical lane (lower thermal excursion risk)",
   };
 };
 
@@ -103,7 +98,7 @@ const deriveFactorDefaults = (routeData) => ({
   carrierReliability: deriveCarrierReliability(routeData),
   routeComplexity: deriveRouteComplexity(routeData),
   weatherPatterns: deriveWeatherRisk(routeData),
-  borderCrossing: deriveBorderRisk(routeData),
+  coldChainExcursion: deriveColdChainRisk(routeData),
 });
 
 const mergeFactorData = (parsedFactors, derivedFactors) =>
@@ -228,7 +223,7 @@ export function useRiskAnalysis() {
               if (depth === 0) {
                 try {
                   const parsed = JSON.parse(candidate.slice(start, i + 1));
-                  const keys = ['carrierReliability', 'routeComplexity', 'weatherPatterns', 'borderCrossing'];
+                  const keys = ['carrierReliability', 'routeComplexity', 'weatherPatterns', 'coldChainExcursion'];
                   const valid = keys.some(k => parsed[k] && typeof parsed[k].suggestedWeight === 'number');
                   return valid ? parsed : null;
                 } catch {

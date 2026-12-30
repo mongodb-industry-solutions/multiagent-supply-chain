@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server'
 import getMongoClientPromise from '../../../integrations/mongodb/client.js'
+import { getDemoDbName } from '../../../lib/db/config.js'
 
 export async function GET(request) {
   try {
@@ -15,7 +16,7 @@ export async function GET(request) {
     }
 
     const client = await getMongoClientPromise()
-    const db = client.db(process.env.DATABASE_NAME)
+    const db = client.db(getDemoDbName())
     
     // Parse filter if provided
     let filter = {}

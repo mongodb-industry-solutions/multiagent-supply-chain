@@ -31,7 +31,6 @@ export function useRootCauseAnalysis() {
       setIncidentReports([]);
       setAgentLogs([]);
       setQaReports([]);
-      setQaReports([]);
       
       // Fetch delayed shipments from API
       const response = await fetch('/api/shipments?status=delayed');
@@ -43,6 +42,9 @@ export function useRootCauseAnalysis() {
       console.log('Fetched delayed shipments:', delayedShipmentsData);
       
       setDelayedShipments(delayedShipmentsData);
+      if (delayedShipmentsData.length > 0) {
+        setSelectedShipmentId(delayedShipmentsData[0].shipment_id);
+      }
       
       setAgentActive(false);
       
@@ -75,7 +77,6 @@ export function useRootCauseAnalysis() {
     setAgentLogs([]);
     setIncidentReports([]);
     setQaReports([]);
-    setQaReports([]);
     
     try {
       // Clear previous incident reports
@@ -91,7 +92,7 @@ export function useRootCauseAnalysis() {
       setAgentLogs(prev => [...prev, {
         type: "user",
         values: {
-          content: `Starting analysis for selected shipment ${selectedShipment.shipment_id}`
+          content: `Starting analysis for selected shipment ${selectedShipment.shipment_id} (${selectedShipment.product?.name || selectedShipment.productId})`
         }
       }]);
       
@@ -100,15 +101,17 @@ export function useRootCauseAnalysis() {
           if (evt.type === "update" || evt.type === "tool_start" || evt.type === "tool_end") {
             setAgentLogs(prev => [...prev, evt]);
             
-            // Capture QA reports from tool_end events
+            // Capture QA reports from tool_end events (supports both flat and LangChain kwargs payload shapes)
             if (evt.type === "update" && evt.name === "tool_end") {
-              console.log('Tool end event received:', JSON.stringify(evt, null, 2));
-              const toolData = evt.values?.kwargs;
-              if (toolData && toolData.name === "retrieve_qa_reports") {
+              const toolName = evt.values?.name || evt.values?.kwargs?.name;
+              const rawContent = evt.values?.result ?? evt.values?.kwargs?.content ?? evt.values?.content;
+              if (toolName === "retrieve_qa_reports" && rawContent) {
                 try {
-                  const reports = JSON.parse(toolData.content);
-                  setQaReports(reports);
-                  console.log('Captured QA Reports:', reports);
+                  const reports = typeof rawContent === "string" ? JSON.parse(rawContent) : rawContent;
+                  if (Array.isArray(reports)) {
+                    setQaReports(reports);
+                    console.log('Captured QA Reports:', reports.length);
+                  }
                 } catch (error) {
                   console.error('Failed to parse QA reports:', error);
                 }

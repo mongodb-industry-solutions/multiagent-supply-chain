@@ -32,12 +32,13 @@ export default function RootCauseAnalysis() {
   const handleFindAlternatives = (incidentReport) => {
     const shipmentData = {
       shipment_id: incidentReport.shipment_id,
+      carrier_id: incidentReport.carrier_id || incidentReport.carrierId,
       carrier: incidentReport.carrier,
+      product_id: incidentReport.product_id || incidentReport.productId,
       root_cause: incidentReport.root_cause,
       delay_impact: incidentReport.delay_impact,
-      // Add any other relevant data for TP
     };
-    
+
     // Store in sessionStorage for TP to pick up
     sessionStorage.setItem('inherited_shipment', JSON.stringify(shipmentData));
 
@@ -52,7 +53,7 @@ export default function RootCauseAnalysis() {
         <div className="flex flex-col items-start justify-center px-6 py-4">
           <H3 className="mb-1 text-left">Disruption Analysis</H3>
           <Description className="text-left max-w-2xl mb-2">
-            Analyze delayed shipments and generate detailed incident reports with AI-powered root cause analysis.
+            Analyze delayed pharmaceutical shipments on cold-chain and replenishment lanes and generate cGDP incident reports with AI-powered root cause analysis.
           </Description>
         </div>
         
@@ -170,12 +171,24 @@ export default function RootCauseAnalysis() {
           </Description>
           <div className="max-h-[600px] overflow-y-auto mt-4 space-y-4">
             {qaReports.map((report, index) => (
-              <div key={index} className="border border-gray-200 rounded-lg p-4 bg-gray-50">
-                <div className="mb-2 flex justify-between items-center">
-                  <span className="font-semibold text-lg text-gray-600">
-                    QA Report #{index + 1}
+              <div key={report.report_id || index} className="border border-gray-200 rounded-lg p-4 bg-gray-50">
+                <div className="mb-2 flex justify-between items-center gap-2">
+                  <span className="font-semibold text-lg text-gray-700">
+                    {report.report_id ? `${report.report_id}` : `QA Report #${index + 1}`}
+                    {report.carrier ? ` · ${report.carrier}` : ""}
                   </span>
+                  {report.productName && (
+                    <span className="text-xs font-medium text-emerald-800 bg-emerald-100 px-2 py-0.5 rounded">
+                      {report.productName}
+                    </span>
+                  )}
                 </div>
+                {report.warehouse && (
+                  <div className="text-xs text-gray-500 mb-2">
+                    Site: {report.warehouse}
+                    {report.score ? ` · Vector Similarity: ${(report.score * 100).toFixed(1)}%` : ""}
+                  </div>
+                )}
                 <p className="text-md text-gray-700 leading-relaxed whitespace-pre-wrap">
                   {report.text}
                 </p>

@@ -1,12 +1,10 @@
 import getMongoClientPromise from "@/integrations/mongodb/client.js";
+import { getDemoDbName } from "@/lib/db/config.js";
 import { NextResponse } from "next/server";
 
 export async function GET(req) {
   try {
-    const database = process.env.DATABASE_NAME;
-    if (!database) {
-      throw new Error("DATABASE_NAME environment variable is required but not set");
-    }
+    const database = getDemoDbName();
 
     const client = await getMongoClientPromise();
     const db = client.db(database);
@@ -31,10 +29,7 @@ export async function GET(req) {
 
 export async function DELETE(req) {
   try {
-    const database = process.env.DATABASE_NAME;
-    if (!database) {
-      throw new Error("DATABASE_NAME environment variable is required but not set");
-    }
+    const database = getDemoDbName();
 
     const client = await getMongoClientPromise();
     const db = client.db(database);

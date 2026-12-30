@@ -8,14 +8,17 @@ export default function Page() {
   return (
     <main className="flex flex-col items-center w-full max-h-[calc(100vh-4rem)] h-[calc(100vh-4rem)] overflow-hidden mt-8 mb-8">
       {/* Title */}
-      <H1 className="mt-8 mb-4 text-center t">
-        Multi-Agent Supply Chain  Demo
+      <H1 className="mt-8 mb-2 text-center">
+        Pharmaceutical Logistics Disruption Management
       </H1>
+      <Description className="mb-4 text-center max-w-2xl px-4">
+        Multi-agent root cause analysis, geospatial carrier rerouting, and cold-chain risk assessment for Meridian Pharma Distribution.
+      </Description>
       {/* Image Section */}
       <div className="relative flex-grow w-full flex items-center justify-center min-h-[180px] mb-2">
         <Image
           src="/img/architecture_diagram.png"
-          alt="Predictive Maintenance Demo"
+          alt="Multi-Agent Pharmaceutical Logistics Architecture"
           fill
           className="object-contain w-full h-full"
           priority

@@ -1,0 +1,101 @@
+[
+  {
+    "partnerId": "mfr-aldermoor",
+    "name": "Aldermoor Pharma Labs",
+    "roles": [
+      "manufacturer"
+    ],
+    "gln": "0399999200011"
+  },
+  {
+    "partnerId": "mfr-brightwater",
+    "name": "Brightwater Generics",
+    "roles": [
+      "manufacturer"
+    ],
+    "gln": "0399999200028"
+  },
+  {
+    "partnerId": "mfr-cresthaven",
+    "name": "Cresthaven Biologics",
+    "roles": [
+      "manufacturer"
+    ],
+    "gln": "0399999200035"
+  },
+  {
+    "partnerId": "sup-corvane-api",
+    "name": "Corvane API Supply",
+    "roles": [
+      "supplier"
+    ],
+    "gln": "0399999200042"
+  },
+  {
+    "partnerId": "sup-lumina-excipients",
+    "name": "Lumina Excipients",
+    "roles": [
+      "supplier"
+    ],
+    "gln": "0399999200059"
+  },
+  {
+    "partnerId": "car-medroute-ground",
+    "name": "MedRoute Ground",
+    "roles": [
+      "carrier"
+    ],
+    "gln": "0399999200066",
+    "scac": "MRTG"
+  },
+  {
+    "partnerId": "car-skyline-air",
+    "name": "Skyline Air Freight",
+    "roles": [
+      "carrier"
+    ],
+    "gln": "0399999200073",
+    "scac": "SKYA"
+  },
+  {
+    "partnerId": "car-coldlink",
+    "name": "ColdLink Temperature Controlled",
+    "roles": [
+      "carrier"
+    ],
+    "gln": "0399999200080",
+    "scac": "CLNK"
+  },
+  {
+    "partnerId": "ph-harborview",
+    "name": "Harborview Pharmacy",
+    "roles": [
+      "pharmacy"
+    ],
+    "gln": "0399999200097"
+  },
+  {
+    "partnerId": "ph-summit-health",
+    "name": "Summit Health Pharmacy",
+    "roles": [
+      "pharmacy"
+    ],
+    "gln": "0399999200103"
+  },
+  {
+    "partnerId": "hosp-riverbend",
+    "name": "Riverbend Regional Hospital",
+    "roles": [
+      "hospital"
+    ],
+    "gln": "0399999200110"
+  },
+  {
+    "partnerId": "dist-meridian",
+    "name": "Meridian Pharma Distribution",
+    "roles": [
+      "wholesaler"
+    ],
+    "gln": "0399999200127"
+  }
+]

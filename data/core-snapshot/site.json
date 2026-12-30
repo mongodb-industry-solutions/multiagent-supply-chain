@@ -1,0 +1,182 @@
+[
+  {
+    "siteId": "plant-01",
+    "code": "PLT1",
+    "name": "Aldermoor Durham Plant",
+    "type": "plant",
+    "gln": "0399999000017",
+    "operatorPartnerId": "mfr-aldermoor",
+    "city": "Durham",
+    "state": "NC",
+    "country": "US",
+    "location": {
+      "type": "Point",
+      "coordinates": [
+        -78.8986,
+        35.994
+      ]
+    }
+  },
+  {
+    "siteId": "plant-02",
+    "code": "PLT2",
+    "name": "Brightwater Indianapolis Plant",
+    "type": "plant",
+    "gln": "0399999000024",
+    "operatorPartnerId": "mfr-brightwater",
+    "city": "Indianapolis",
+    "state": "IN",
+    "country": "US",
+    "location": {
+      "type": "Point",
+      "coordinates": [
+        -86.1581,
+        39.7684
+      ]
+    }
+  },
+  {
+    "siteId": "dc-mem",
+    "code": "MEM",
+    "name": "Memphis Distribution Center",
+    "type": "DC",
+    "gln": "0399999000031",
+    "operatorPartnerId": "dist-meridian",
+    "city": "Memphis",
+    "state": "TN",
+    "country": "US",
+    "location": {
+      "type": "Point",
+      "coordinates": [
+        -90.049,
+        35.1495
+      ]
+    }
+  },
+  {
+    "siteId": "dc-atl",
+    "code": "ATL",
+    "name": "Atlanta Distribution Center",
+    "type": "DC",
+    "gln": "0399999000048",
+    "operatorPartnerId": "dist-meridian",
+    "city": "Atlanta",
+    "state": "GA",
+    "country": "US",
+    "location": {
+      "type": "Point",
+      "coordinates": [
+        -84.388,
+        33.749
+      ]
+    }
+  },
+  {
+    "siteId": "dc-dal",
+    "code": "DAL",
+    "name": "Dallas Distribution Center",
+    "type": "DC",
+    "gln": "0399999000055",
+    "operatorPartnerId": "dist-meridian",
+    "city": "Dallas",
+    "state": "TX",
+    "country": "US",
+    "location": {
+      "type": "Point",
+      "coordinates": [
+        -96.797,
+        32.7767
+      ]
+    }
+  },
+  {
+    "siteId": "dc-clt",
+    "code": "CLT",
+    "name": "Charlotte Distribution Center",
+    "type": "DC",
+    "gln": "0399999000062",
+    "operatorPartnerId": "dist-meridian",
+    "city": "Charlotte",
+    "state": "NC",
+    "country": "US",
+    "location": {
+      "type": "Point",
+      "coordinates": [
+        -80.8431,
+        35.2271
+      ]
+    }
+  },
+  {
+    "siteId": "dc-phx",
+    "code": "PHX",
+    "name": "Phoenix Distribution Center",
+    "type": "DC",
+    "gln": "0399999000079",
+    "operatorPartnerId": "dist-meridian",
+    "city": "Phoenix",
+    "state": "AZ",
+    "country": "US",
+    "location": {
+      "type": "Point",
+      "coordinates": [
+        -112.074,
+        33.4484
+      ]
+    }
+  },
+  {
+    "siteId": "ph-nashville",
+    "code": "PH01",
+    "name": "Harborview Pharmacy Nashville",
+    "type": "pharmacy",
+    "gln": "0399999000086",
+    "operatorPartnerId": "ph-harborview",
+    "city": "Nashville",
+    "state": "TN",
+    "country": "US",
+    "location": {
+      "type": "Point",
+      "coordinates": [
+        -86.7816,
+        36.1627
+      ]
+    }
+  },
+  {
+    "siteId": "ph-denver",
+    "code": "PH02",
+    "name": "Summit Health Pharmacy Denver",
+    "type": "pharmacy",
+    "gln": "0399999000093",
+    "operatorPartnerId": "ph-summit-health",
+    "city": "Denver",
+    "state": "CO",
+    "country": "US",
+    "location": {
+      "type": "Point",
+      "coordinates": [
+        -104.9903,
+        39.7392
+      ]
+    }
+  },
+  {
+    "siteId": "hosp-riverbend",
+    "code": "HSP1",
+    "name": "Riverbend Regional Hospital",
+    "type": "hospital",
+    "gln": "0399999000109",
+    "operatorPartnerId": "hosp-riverbend",
+    "city": "Chattanooga",
+    "state": "TN",
+    "country": "US",
+    "location": {
+      "type": "Point",
+      "coordinates": [
+        -85.3097,
+        35.0456
+      ]
+    }
+  }
+]

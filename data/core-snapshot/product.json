@@ -1,0 +1,106 @@
+[
+  {
+    "productId": "oseltamivir-75mg",
+    "gtin": "00399999012348",
+    "ndc": "99999012301",
+    "name": "Oseltamivir 75 mg capsules",
+    "genericName": "oseltamivir",
+    "dosageForm": "capsule",
+    "storage": "ambient",
+    "manufacturerPartnerId": "mfr-aldermoor",
+    "aliases": [
+      "oseltamivir-75mg"
+    ]
+  },
+  {
+    "productId": "amoxicillin-500mg",
+    "gtin": "00399999012355",
+    "ndc": "99999012401",
+    "name": "Amoxicillin 500 mg capsules",
+    "genericName": "amoxicillin",
+    "dosageForm": "capsule",
+    "storage": "ambient",
+    "manufacturerPartnerId": "mfr-brightwater",
+    "aliases": [
+      "amoxicillin-500mg"
+    ]
+  },
+  {
+    "productId": "baloxavir-40mg",
+    "gtin": "00399999012362",
+    "ndc": "99999012501",
+    "name": "Baloxavir marboxil 40 mg tablets",
+    "genericName": "baloxavir marboxil",
+    "dosageForm": "tablet",
+    "storage": "ambient",
+    "manufacturerPartnerId": "mfr-aldermoor",
+    "aliases": [
+      "baloxavir-40mg"
+    ]
+  },
+  {
+    "productId": "metformin-500mg",
+    "gtin": "00399999012379",
+    "ndc": "99999012601",
+    "name": "Metformin HCl 500 mg film-coated tablets",
+    "genericName": "metformin hydrochloride",
+    "dosageForm": "tablet",
+    "storage": "ambient",
+    "manufacturerPartnerId": "mfr-brightwater",
+    "aliases": [
+      "metformin-500mg"
+    ]
+  },
+  {
+    "productId": "lisinopril-10mg",
+    "gtin": "00399999012386",
+    "ndc": "99999012701",
+    "name": "Lisinopril 10 mg tablets",
+    "genericName": "lisinopril",
+    "dosageForm": "tablet",
+    "storage": "ambient",
+    "manufacturerPartnerId": "mfr-brightwater",
+    "aliases": [
+      "lisinopril-10mg"
+    ]
+  },
+  {
+    "productId": "atorvastatin-20mg",
+    "gtin": "00399999012393",
+    "ndc": "99999012801",
+    "name": "Atorvastatin 20 mg tablets",
+    "genericName": "atorvastatin calcium",
+    "dosageForm": "tablet",
+    "storage": "ambient",
+    "manufacturerPartnerId": "mfr-aldermoor",
+    "aliases": [
+      "atorvastatin-20mg"
+    ]
+  },
+  {
+    "productId": "insulin-glargine-100u",
+    "gtin": "00399999012409",
+    "ndc": "99999012901",
+    "name": "Insulin glargine 100 units/mL pen",
+    "genericName": "insulin glargine",
+    "dosageForm": "injection",
+    "storage": "coldChain",
+    "manufacturerPartnerId": "mfr-cresthaven",
+    "aliases": [
+      "insulin-glargine-100u"
+    ]
+  },
+  {
+    "productId": "adalimumab-40mg",
+    "gtin": "00399999012416",
+    "ndc": "99999013001",
+    "name": "Adalimumab 40 mg prefilled syringe",
+    "genericName": "adalimumab",
+    "dosageForm": "injection",
+    "storage": "coldChain",
+    "manufacturerPartnerId": "mfr-cresthaven",
+    "aliases": [
+      "adalimumab-40mg"
+    ]
+  }
+]

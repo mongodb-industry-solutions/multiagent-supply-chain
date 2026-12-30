@@ -15,7 +15,7 @@ export default function RiskAnalysis() {
     carrierReliability: 0.8,
     routeComplexity: 0.6,
     weatherPatterns: 0.5,
-    borderCrossing: 0.7,
+    coldChainExcursion: 0.75,
   });
   const [weightsApplied, setWeightsApplied] = useState(false);
 
@@ -56,7 +56,7 @@ export default function RiskAnalysis() {
         <div className="flex flex-col items-start justify-center px-6 py-4">
           <H3 className="mb-1 text-left">Risk Analysis</H3>
           <Description className="text-left max-w-2xl mb-2">
-            Analyze supply chain risks and forecast potential disruptions using historical data and predictive modeling.
+            Evaluate pharmaceutical route risk across carrier reliability, corridor complexity, US weather advisories, and 2–8 °C cold-chain excursion exposure.
           </Description>
         </div>
 
@@ -71,7 +71,20 @@ export default function RiskAnalysis() {
                   <div className="mb-4">
                     <Subtitle className="text-black">Selected Route</Subtitle>
                   </div>
-                  <div><strong>Carrier:</strong> {selectedRouteData.carrier}</div>
+                  <div>
+                    <strong>Carrier:</strong> {selectedRouteData.carrier}
+                    {selectedRouteData.carrierId ? (
+                      <span className="text-xs font-normal text-gray-500 ml-1">({selectedRouteData.carrierId})</span>
+                    ) : null}
+                  </div>
+                  {(selectedRouteData.product?.name || selectedRouteData.productId) && (
+                    <div>
+                      <strong>Product:</strong> {selectedRouteData.product?.name || selectedRouteData.productId}
+                      <span className="text-xs font-normal text-emerald-700 ml-1">
+                        ({selectedRouteData.product?.storage === "coldChain" ? "2–8 °C Cold Chain" : "Ambient"})
+                      </span>
+                    </div>
+                  )}
                   <div><strong>Origin:</strong> {selectedRouteData.route.origin.city}, {selectedRouteData.route.origin.state}</div>
                   <div><strong>Destination:</strong> {selectedRouteData.route.destination.city}, {selectedRouteData.route.destination.state}</div>
                   <div><strong>Estimated Cost:</strong> ${Number(selectedRouteData.cost).toLocaleString()}</div>
@@ -149,23 +162,23 @@ export default function RiskAnalysis() {
                       <div className="text-sm font-bold text-black mt-1">Weight: {weights.weatherPatterns.toFixed(2)}</div>
                   </div>
                   <div>
-                    <label htmlFor="borderCrossing" className="block text-md font-medium text-gray-700">Border Crossing</label>
+                    <label htmlFor="coldChainExcursion" className="block text-md font-medium text-gray-700">Cold-Chain &amp; Thermal Risk</label>
                     <div className="flex items-center gap-2">
                       <span className="text-sm font-semibold text-black">0</span>
                       <input
                         type="range"
-                        id="borderCrossing"
+                        id="coldChainExcursion"
                         min="0"
                         max="1"
                         step="0.01"
-                        value={weights.borderCrossing}
-                        onChange={e => setWeights(w => ({ ...w, borderCrossing: parseFloat(e.target.value) }))}
+                        value={weights.coldChainExcursion}
+                        onChange={e => setWeights(w => ({ ...w, coldChainExcursion: parseFloat(e.target.value) }))}
                         disabled={agentActive}
                         className="w-full accent-[#00ED64]" style={{ background: '#00684A' }}
                       />
                         <span className="text-sm font-semibold text-black">1</span>
                     </div>
-                      <div className="text-sm font-bold text-black mt-1">Weight: {weights.borderCrossing.toFixed(2)}</div>
+                      <div className="text-sm font-bold text-black mt-1">Weight: {weights.coldChainExcursion.toFixed(2)}</div>
                   </div>
                   </div>
                 </div>
@@ -305,10 +318,10 @@ export default function RiskAnalysis() {
                       </span>
                     </div>
                     <div className="flex justify-between items-start">
-                      <span className="font-medium text-gray-700">Border Crossing:</span>
+                      <span className="font-medium text-gray-700">Cold-Chain &amp; Thermal Risk:</span>
                       <span className="text-right ml-2">
-                        <span className="font-semibold">{(riskAnalysis.factors.borderCrossing.score * 100).toFixed(2)}%</span>
-                        <div className="text-gray-500 text-xs mt-0.5">{riskAnalysis.factors.borderCrossing.detail}</div>
+                        <span className="font-semibold">{(riskAnalysis.factors.coldChainExcursion.score * 100).toFixed(2)}%</span>
+                        <div className="text-gray-500 text-xs mt-0.5">{riskAnalysis.factors.coldChainExcursion.detail}</div>
                       </span>
                     </div>
                   </div>

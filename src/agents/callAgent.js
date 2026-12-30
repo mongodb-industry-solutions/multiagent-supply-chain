@@ -1,5 +1,6 @@
 import { HumanMessage } from "@langchain/core/messages";
 import getMongoClientPromise from "@/integrations/mongodb/client.js";
+import { getAgentMemoryConfig, getDemoDbName } from "@/lib/db/config.js";
 import { getAgentById } from "./config.js";
 
 /**
@@ -105,12 +106,9 @@ export const agentCallbacks = {
  */
 export async function callAgent(message, threadId, agentId = "test", writer) {
   try {
-    // Initialize MongoDB client
-    const dbName = process.env.DATABASE_NAME;
-    if (!dbName)
-      throw new Error(
-        "DATABASE_NAME environment variable is required but not set"
-      );
+    // Initialize MongoDB client and resolve per-agent memory database config
+    getDemoDbName();
+    const memoryConfig = getAgentMemoryConfig(agentId);
     const client = await getMongoClientPromise();
 
     // Get the agent config
@@ -120,7 +118,7 @@ export async function callAgent(message, threadId, agentId = "test", writer) {
     // Only create the agent graph if not already cached
     let agentGraph = agentGraphCache[agentId];
     if (!agentGraph) {
-      agentGraph = agentConfig.createGraph(client, dbName);
+      agentGraph = agentConfig.createGraph(client, memoryConfig);
       agentGraphCache[agentId] = agentGraph;
     }
 
