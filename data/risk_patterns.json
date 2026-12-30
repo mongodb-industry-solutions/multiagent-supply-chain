@@ -1,218 +1,179 @@
 [
   {
-    "pattern_id": "RP-001",
-    "route_type": "us_mexico_border",
-    "origin_region": "US-South",
-    "destination_region": "MX-North",
+    "pattern_id": "RP-PHM-001",
+    "route_type": "cold_chain_2_8c_biologics",
+    "origin_region": "US-SouthCentral",
+    "destination_region": "US-Mountain",
     "risk_factors": {
-      "border_delays": {
-        "probability": 0.35,
-        "avg_delay_hours": 6,
-        "peak_seasons": ["holiday", "tax_season"]
-      },
-      "documentation_issues": {
-        "probability": 0.15,
-        "avg_delay_hours": 12,
-        "common_causes": ["missing_permits", "inspection_holds"]
-      },
-      "weather_related": {
-        "probability": 0.20,
-        "avg_delay_hours": 4,
-        "seasonal_months": [6, 7, 8, 9, 10, 11]
-      }
-    },
-    "historical_incidents": 47,
-    "success_rate": 0.78,
-    "avg_transit_days": 3.2,
-    "last_updated": { "$date": "2025-11-01T00:00:00Z" }
-  },
-  {
-    "pattern_id": "RP-002", 
-    "route_type": "us_domestic_west",
-    "origin_region": "US-West",
-    "destination_region": "US-West",
-    "risk_factors": {
-      "traffic_congestion": {
-        "probability": 0.45,
-        "avg_delay_hours": 2,
-        "peak_times": ["rush_hour", "friday_evening"]
-      },
-      "wildfire_season": {
-        "probability": 0.25,
-        "avg_delay_hours": 18,
-        "seasonal_months": [7, 8, 9, 10]
-      },
-      "port_congestion": {
-        "probability": 0.30,
-        "avg_delay_hours": 8,
-        "affected_cities": ["Los Angeles", "Long Beach", "Oakland"]
-      }
-    },
-    "historical_incidents": 23,
-    "success_rate": 0.85,
-    "avg_transit_days": 2.1,
-    "last_updated": { "$date": "2025-11-01T00:00:00Z" }
-  },
-  {
-    "pattern_id": "RP-003",
-    "route_type": "canada_us_border", 
-    "origin_region": "CA-Central",
-    "destination_region": "US-North",
-    "risk_factors": {
-      "winter_weather": {
-        "probability": 0.60,
-        "avg_delay_hours": 8,
-        "seasonal_months": [11, 12, 1, 2, 3]
-      },
-      "border_inspections": {
-        "probability": 0.25,
-        "avg_delay_hours": 4,
-        "random_frequency": "high"
-      },
-      "equipment_failures": {
-        "probability": 0.15,
-        "avg_delay_hours": 12,
-        "cold_weather_related": true
-      }
-    },
-    "historical_incidents": 31,
-    "success_rate": 0.74,
-    "avg_transit_days": 2.8,
-    "last_updated": { "$date": "2025-11-01T00:00:00Z" }
-  },
-  {
-    "pattern_id": "RP-004",
-    "route_type": "us_domestic_east",
-    "origin_region": "US-East", 
-    "destination_region": "US-East",
-    "risk_factors": {
-      "hurricane_season": {
-        "probability": 0.40,
-        "avg_delay_hours": 24,
-        "seasonal_months": [6, 7, 8, 9, 10, 11]
-      },
-      "bridge_tunnels": {
-        "probability": 0.20,
-        "avg_delay_hours": 3,
-        "infrastructure_bottlenecks": ["Holland Tunnel", "George Washington Bridge"]
-      },
-      "holiday_traffic": {
-        "probability": 0.35,
-        "avg_delay_hours": 6,
-        "peak_dates": ["thanksgiving", "christmas", "july_fourth"]
-      }
-    },
-    "historical_incidents": 18,
-    "success_rate": 0.88,
-    "avg_transit_days": 1.9,
-    "last_updated": { "$date": "2025-11-01T00:00:00Z" }
-  },
-  {
-    "pattern_id": "RP-005",
-    "route_type": "cross_continental",
-    "origin_region": "US-West",
-    "destination_region": "US-East", 
-    "risk_factors": {
-      "mountain_weather": {
-        "probability": 0.30,
+      "thermal_excursion": {
+        "probability": 0.22,
         "avg_delay_hours": 10,
-        "affected_passes": ["Rockies", "Sierra Nevada"]
+        "cargo_loss_risk": "critical"
       },
-      "fuel_stops": {
-        "probability": 0.15,
-        "avg_delay_hours": 2,
-        "extended_delays_possible": true
+      "summer_heat_dome": {
+        "probability": 0.48,
+        "avg_delay_hours": 10,
+        "seasonal_months": [
+          6,
+          7,
+          8,
+          9
+        ]
       },
-      "driver_fatigue": {
-        "probability": 0.20,
-        "avg_delay_hours": 8,
-        "mandatory_rest_periods": true
+      "reefer_equipment_failure": {
+        "probability": 0.16,
+        "avg_delay_hours": 12,
+        "preventive_maintenance_sensitive": true
       }
     },
-    "historical_incidents": 42,
-    "success_rate": 0.81,
-    "avg_transit_days": 4.5,
-    "last_updated": { "$date": "2025-11-01T00:00:00Z" }
-  },
-  {
-    "pattern_id": "RP-006",
-    "route_type": "hazmat_specialized",
-    "origin_region": "Any",
-    "destination_region": "Any",
-    "risk_factors": {
-      "regulatory_compliance": {
-        "probability": 0.25,
-        "avg_delay_hours": 6,
-        "inspection_required": true
-      },
-      "specialized_routing": {
-        "probability": 0.20,
-        "avg_delay_hours": 4,
-        "tunnel_bridge_restrictions": true
-      },
-      "emergency_response": {
-        "probability": 0.05,
-        "avg_delay_hours": 48,
-        "severe_when_occurs": true
-      }
-    },
-    "historical_incidents": 8,
-    "success_rate": 0.92,
-    "avg_transit_days": 3.8,
-    "last_updated": { "$date": "2025-11-01T00:00:00Z" }
-  },
-  {
-    "pattern_id": "RP-007", 
-    "route_type": "high_value_cargo",
-    "origin_region": "Any",
-    "destination_region": "Any",
-    "risk_factors": {
-      "security_protocols": {
-        "probability": 0.30,
-        "avg_delay_hours": 3,
-        "additional_documentation": true
-      },
-      "theft_risk": {
-        "probability": 0.08,
-        "avg_delay_hours": 72,
-        "high_impact_events": true
-      },
-      "insurance_requirements": {
-        "probability": 0.15,
-        "avg_delay_hours": 2,
-        "verification_needed": true
-      }
-    },
-    "historical_incidents": 12,
+    "historical_incidents": 19,
     "success_rate": 0.89,
-    "avg_transit_days": 3.1,
-    "last_updated": { "$date": "2025-11-01T00:00:00Z" }
+    "avg_transit_days": 1.6,
+    "last_updated": {
+      "$date": "2026-07-10T00:00:00Z"
+    },
+    "core_version": "core-v1",
+    "core_source": "pinned"
   },
   {
-    "pattern_id": "RP-008",
-    "route_type": "temperature_controlled",
-    "origin_region": "Any", 
-    "destination_region": "Any",
+    "pattern_id": "RP-PHM-002",
+    "route_type": "us_midsouth_texas_dc_rebalance",
+    "origin_region": "US-SouthCentral",
+    "destination_region": "US-SouthCentral",
     "risk_factors": {
-      "equipment_failure": {
-        "probability": 0.12,
-        "avg_delay_hours": 16,
-        "cargo_loss_risk": "high"
+      "extreme_ambient_heat": {
+        "probability": 0.44,
+        "avg_delay_hours": 8,
+        "seasonal_months": [
+          6,
+          7,
+          8,
+          9
+        ]
       },
-      "temperature_monitoring": {
-        "probability": 0.20,
-        "avg_delay_hours": 2,
-        "compliance_checks": true
+      "mechanical_breakdown": {
+        "probability": 0.18,
+        "avg_delay_hours": 8,
+        "corridor": "I-30 Memphis–Dallas"
       },
-      "seasonal_challenges": {
-        "probability": 0.35,
-        "avg_delay_hours": 4,
-        "summer_winter_extremes": true
+      "dc_dock_congestion": {
+        "probability": 0.22,
+        "avg_delay_hours": 3,
+        "peak_seasons": [
+          "summer_rebalance",
+          "quarter_end"
+        ]
       }
     },
-    "historical_incidents": 15,
+    "historical_incidents": 24,
+    "success_rate": 0.86,
+    "avg_transit_days": 1.1,
+    "last_updated": {
+      "$date": "2026-07-10T00:00:00Z"
+    },
+    "core_version": "core-v1",
+    "core_source": "pinned"
+  },
+  {
+    "pattern_id": "RP-PHM-003",
+    "route_type": "us_southeast_southwest_cold_chain",
+    "origin_region": "US-Southeast",
+    "destination_region": "US-Southwest",
+    "risk_factors": {
+      "extreme_ambient_heat": {
+        "probability": 0.52,
+        "avg_delay_hours": 6,
+        "seasonal_months": [
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ]
+      },
+      "air_uld_capacity_backlog": {
+        "probability": 0.24,
+        "avg_delay_hours": 6,
+        "affected_hubs": [
+          "ATL",
+          "PHX"
+        ]
+      },
+      "long_haul_thermal_hold": {
+        "probability": 0.15,
+        "avg_delay_hours": 12,
+        "requires_dual_redundant_reefer": true
+      }
+    },
+    "historical_incidents": 16,
     "success_rate": 0.91,
-    "avg_transit_days": 2.7,
-    "last_updated": { "$date": "2025-11-01T00:00:00Z" }
+    "avg_transit_days": 1.8,
+    "last_updated": {
+      "$date": "2026-07-10T00:00:00Z"
+    },
+    "core_version": "core-v1",
+    "core_source": "pinned"
+  },
+  {
+    "pattern_id": "RP-PHM-004",
+    "route_type": "us_southeast_clinical_corridor",
+    "origin_region": "US-Southeast",
+    "destination_region": "US-Southeast",
+    "risk_factors": {
+      "severe_storm_detours": {
+        "probability": 0.3,
+        "avg_delay_hours": 5,
+        "seasonal_months": [
+          6,
+          7,
+          8,
+          9,
+          10
+        ]
+      },
+      "cgdp_documentation_holds": {
+        "probability": 0.12,
+        "avg_delay_hours": 3,
+        "audit_sensitive": true
+      }
+    },
+    "historical_incidents": 11,
+    "success_rate": 0.94,
+    "avg_transit_days": 0.8,
+    "last_updated": {
+      "$date": "2026-07-10T00:00:00Z"
+    },
+    "core_version": "core-v1",
+    "core_source": "pinned"
+  },
+  {
+    "pattern_id": "RP-PHM-005",
+    "route_type": "expedited_air_biologics",
+    "origin_region": "Any",
+    "destination_region": "Any",
+    "risk_factors": {
+      "tarmac_thermal_exposure": {
+        "probability": 0.18,
+        "avg_delay_hours": 3,
+        "mitigation": "active_thermal_uld_shuttle"
+      },
+      "uld_allocation_congestion": {
+        "probability": 0.22,
+        "avg_delay_hours": 6,
+        "peak_periods": [
+          "summer_heat_peak",
+          "quarter_end"
+        ]
+      }
+    },
+    "historical_incidents": 9,
+    "success_rate": 0.95,
+    "avg_transit_days": 0.5,
+    "last_updated": {
+      "$date": "2026-07-10T00:00:00Z"
+    },
+    "core_version": "core-v1",
+    "core_source": "pinned"
   }
 ]

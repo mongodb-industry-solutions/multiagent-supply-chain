@@ -6,7 +6,8 @@ export function useCardList(
   selectable = false,
   selectedIdProp,
   onSelectProp,
-  listDescription
+  listDescription,
+  idField = "_id"
 ) {
   // Format timestamp to locale string
   const formatTimestamp = useCallback((timestamp) => {
@@ -38,13 +39,15 @@ export function useCardList(
             hasForm: true,
           };
         case "delayed-shipments":
-          const originText = item.origin?.city || item.origin?.name || "Unknown Origin";
-          const destinationText = item.destination?.city || item.destination?.name || "Unknown Destination";
+          const originText = item.origin?.city ? `${item.origin.city}, ${item.origin.state}` : (item.origin?.name || "Unknown Origin");
+          const destinationText = item.destination?.city ? `${item.destination.city}, ${item.destination.state}` : (item.destination?.name || "Unknown Destination");
           const delayHours = item.delay_hours || item.delay || 0;
+          const productLabel = item.product?.name || item.productId || "";
+          const storageLabel = item.product?.storage === "coldChain" ? "2–8 °C Cold Chain" : "Ambient";
           return {
-            title: `${item.shipment_id || "Unknown Shipment"} - ${item.carrier || "Unknown Carrier"}`,
-            flagText: delayHours > 0 ? `${delayHours}h delayed` : undefined,
-            description: `From ${originText} to ${destinationText}`,
+            title: `${item.shipment_id || "Unknown Shipment"} · ${productLabel || item.carrier}`,
+            flagText: delayHours > 0 ? `${delayHours}h delayed · ${storageLabel}` : storageLabel,
+            description: `${originText} → ${destinationText} · ${item.carrier || "Unknown Carrier"}`,
             icon: "Warning",
             iconColor: "#FF6B00",
             titleColor: "#B91C1C",
@@ -90,7 +93,7 @@ export function useCardList(
 
   // Radio selection logic
   const [selectedId, setSelectedId] = useState(
-    selectable && items.length > 0 ? items[0]?._id : undefined
+    selectable && items.length > 0 ? items[0]?.[idField] : undefined
   );
 
   // Keep in sync with controlled selectedIdProp
@@ -100,12 +103,12 @@ export function useCardList(
     }
   }, [selectedIdProp, selectable]);
 
-  // When items change, reset selection to first
+  // When items change, reset selection to first if uncontrolled
   useEffect(() => {
-    if (selectable && items.length > 0) {
-      setSelectedId(items[0]?._id);
+    if (selectable && items.length > 0 && selectedIdProp === undefined) {
+      setSelectedId(items[0]?.[idField]);
     }
-  }, [items, selectable]);
+  }, [items, selectable, idField, selectedIdProp]);
 
   const handleRadioSelect = (id) => {
     setSelectedId(id);

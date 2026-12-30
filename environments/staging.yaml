@@ -1,13 +1,18 @@
 # Secret environment variables (references to K8s secrets)
 envSecrets:
   MONGODB_URI: multiagent-supply-chain
-  DATABASE_NAME: multiagent-supply-chain
   AWS_REGION: multiagent-supply-chain
   AWS_PROFILE: multiagent-supply-chain
   COMPLETION_MODEL: multiagent-supply-chain
   EMBEDDING_MODEL: multiagent-supply-chain
   VOYAGE_API_KEY: multiagent-supply-chain
   NEXT_PUBLIC_ENV: multiagent-supply-chain
+
+# Non-secret database configuration for the pharma core-adapted demo
+env:
+  DATABASE_NAME: logistics_disruption_dev
+  MEMORY_DATABASE_NAME: logistics_disruption_memory_dev
+  CORE_DB_NAME: scm_core_dev
 
 serviceAccount:
   enabled: true

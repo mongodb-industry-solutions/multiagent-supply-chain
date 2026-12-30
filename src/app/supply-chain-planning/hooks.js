@@ -75,23 +75,30 @@ export function useSupplyChainPlanning() {
     fetchData()
   }, [])
 
-  // Function to fetch full carrier data for feasible carriers
-  const fetchFeasibleCarrierData = useCallback(async (carrierNames) => {
+  // Function to fetch full carrier data for feasible carriers using core partnerId first
+  const fetchFeasibleCarrierData = useCallback(async (alternatives) => {
     try {
-      const carrierPromises = carrierNames.map(async (carrierName) => {
-        const response = await fetch(`/api/data?collection=carriers&filter={"name":"${carrierName}"}`)
-        const carrierData = await response.json()
-        return carrierData.length > 0 ? carrierData[0] : null
-      })
-      
-      const feasibleCarrierData = await Promise.all(carrierPromises)
-      const validCarriers = feasibleCarrierData.filter(carrier => carrier !== null)
-      console.log('Fetched feasible carriers data:', validCarriers)
-      setFeasibleCarriers(validCarriers)
+      const carrierPromises = alternatives.map(async (alt) => {
+        const coreId = typeof alt === "string" ? null : (alt.partnerId || alt.carrier_id);
+        const carrierName = typeof alt === "string" ? alt : alt.carrier;
+        const filter = coreId
+          ? { partnerId: coreId }
+          : { name: carrierName };
+        const response = await fetch(
+          `/api/data?collection=carriers&filter=${encodeURIComponent(JSON.stringify(filter))}`
+        );
+        const carrierData = await response.json();
+        return carrierData.length > 0 ? carrierData[0] : null;
+      });
+
+      const feasibleCarrierData = await Promise.all(carrierPromises);
+      const validCarriers = feasibleCarrierData.filter((carrier) => carrier !== null);
+      console.log("Fetched feasible carriers data:", validCarriers);
+      setFeasibleCarriers(validCarriers);
     } catch (error) {
-      console.error('Error fetching feasible carrier data:', error)
+      console.error("Error fetching feasible carrier data:", error);
     }
-  }, [])
+  }, []);
 
   // Find alternative routes using the Transportation Planning Agent
   const handleFindAlternatives = useCallback(async () => {
@@ -213,20 +220,16 @@ export function useSupplyChainPlanning() {
       // Use structured alternatives if found, otherwise parse from text
       if (parsedAlternatives && parsedAlternatives.length > 0) {
         setAlternativeRoutes(parsedAlternatives);
-        
-        // Extract carrier names and fetch their full data
-        const carrierNames = parsedAlternatives.map(alt => alt.carrier);
-        await fetchFeasibleCarrierData(carrierNames);
+        setSelectedRoute(parsedAlternatives[0]);
+        await fetchFeasibleCarrierData(parsedAlternatives);
       } else {
         // Fallback: parse from text if no structured data available
-        const alternativeRoutes = parseFallbackCarriers(agentResponse);
+        const fallbackAlternatives = parseFallbackCarriers(agentResponse);
         
-        if (alternativeRoutes && alternativeRoutes.length > 0) {
-          setAlternativeRoutes(alternativeRoutes)
-          
-          // Extract carrier names and fetch their full data for fallback routes too
-          const carrierNames = alternativeRoutes.map(alt => alt.carrier);
-          await fetchFeasibleCarrierData(carrierNames);
+        if (fallbackAlternatives && fallbackAlternatives.length > 0) {
+          setAlternativeRoutes(fallbackAlternatives);
+          setSelectedRoute(fallbackAlternatives[0]);
+          await fetchFeasibleCarrierData(fallbackAlternatives);
         }
       }
       
@@ -255,6 +258,11 @@ export function useSupplyChainPlanning() {
     if (selectedRoute && inheritedShipment) {
       const riskAnalysisData = {
         carrier: selectedRoute.carrier,
+        carrierId: selectedRoute.partnerId || selectedRoute.carrier_id,
+        carrierType: selectedRoute.type,
+        cold_chain_capable: selectedRoute.cold_chain_capable,
+        productId: inheritedShipment.productId || inheritedShipment.product?.productId,
+        product: inheritedShipment.product,
         route: {
           origin: inheritedShipment.origin,
           destination: inheritedShipment.destination
@@ -263,11 +271,10 @@ export function useSupplyChainPlanning() {
         cost: selectedRoute.estimated_cost,
         time_hours: selectedRoute.estimated_time_hours,
         reliability_score: selectedRoute.reliability_score,
+        temperature_compliance_rate: selectedRoute.temperature_compliance_rate,
         emissions_kg: selectedRoute.emissions_kg,
-        // Include date information for contextual analysis
         estimated_delivery: inheritedShipment.estimated_delivery || new Date().toISOString(),
         created_at: inheritedShipment.created_at || new Date().toISOString(),
-        // Include shipment date if available
         shipment_date: inheritedShipment.estimated_delivery?.$date || inheritedShipment.estimated_delivery || new Date().toISOString()
       }
       

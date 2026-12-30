@@ -1,9 +1,9 @@
 import "dotenv/config";
-import path from "path";
 import config from "./config.js";
 import getMongoClientPromise, {
   closeMongoClient,
 } from "../src/integrations/mongodb/client.js";
+import { getDemoDbName } from "../src/lib/db/config.js";
 import { generateEmbedding } from "../src/integrations/voyageai/embeddings.js";
 import { createVectorSearchIndex } from "../src/integrations/mongodb/vectorSearch.js";
 
@@ -16,7 +16,7 @@ async function embedCollection({
   numDimensions,
 }) {
   const client = await getMongoClientPromise();
-  const db = client.db(process.env.DATABASE_NAME);
+  const db = client.db(getDemoDbName());
   const collection = db.collection(collectionName);
   const cursor = collection.find({});
   const concurrency = 5; // Tune this for your API rate limits
@@ -26,9 +26,10 @@ async function embedCollection({
   // Progress bar setup
   const total = docs.length;
   function printProgress() {
+    if (total === 0) return;
     const percent = Math.floor((processed / total) * 100);
     const bar =
-      "[" + "#".repeat(percent / 2) + "-".repeat(50 - percent / 2) + "]";
+      "[" + "#".repeat(Math.floor(percent / 2)) + "-".repeat(50 - Math.floor(percent / 2)) + "]";
     process.stdout.write(
       `\r${collectionName} ${bar} ${percent}% (${processed}/${total})`
     );
@@ -39,7 +40,7 @@ async function embedCollection({
     const text = textFields.map((f) => doc[f] || "").join("\n\n");
     if (!text.trim()) return;
     try {
-      const embedding = await generateEmbedding(text);
+      const embedding = await generateEmbedding(text, { inputType: "document" });
       await collection.updateOne(
         { _id: doc._id },
         { $set: { [embeddingField]: embedding } }

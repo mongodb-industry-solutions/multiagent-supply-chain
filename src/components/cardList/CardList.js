@@ -41,7 +41,8 @@ export default function CardList({
     selectable,
     selectedId,
     onSelect,
-    listDescription
+    listDescription,
+    idField
   );
 
   return (

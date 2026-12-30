@@ -5,49 +5,46 @@ import {
   MessagesPlaceholder,
 } from "@langchain/core/prompts";
 import { createBedrockClient } from "../../integrations/bedrock/chat.js";
+import { createAgentCheckpointer } from "../../lib/db/checkpointer.js";
 import { StateAnnotation } from "./state.js";
-import { 
-  findNearestCarriersTool, 
-  validateServiceCoverageOriginTool, 
+import {
+  findNearestCarriersTool,
+  validateServiceCoverageOriginTool,
   validateServiceCoverageDestinationTool,
-  formatAlternativesTool 
+  formatAlternativesTool,
 } from "./tools.js";
-import { MongoDBSaver } from "@langchain/langgraph-checkpoint-mongodb";
 
 const tools = [
-  findNearestCarriersTool, 
-  validateServiceCoverageOriginTool, 
+  findNearestCarriersTool,
+  validateServiceCoverageOriginTool,
   validateServiceCoverageDestinationTool,
-  formatAlternativesTool
+  formatAlternativesTool,
 ];
 
 const prompt = ChatPromptTemplate.fromMessages([
   [
     "system",
-    `You are the Transportation Planning agent specialized in finding alternative carriers and routes for delayed shipments.
-    
+    `You are the Pharmaceutical Transportation Planning agent for Meridian Pharma Distribution, specialized in finding geographically validated alternative carriers and cold-chain routes for delayed domestic US shipments.
+
     IMPORTANT: Call tools ONE AT A TIME. After calling a tool, wait for its result before proceeding to the next tool call.
 
     Your workflow MUST follow these steps:
-    1. Extract origin and destination coordinates from the shipment details
-    2. **CRITICAL**: Use validate_service_coverage_origin for the origin location AND validate_service_coverage_destination for the destination location
-    3. Only consider carriers that have coverage for BOTH the origin AND destination points
-    4. If no carriers cover both points, use find_nearest_carriers as a fallback but clearly note the coverage limitation
-    5. **IMPORTANT**: After identifying carrier names, use format_alternatives tool to create structured data
-    
+    1. Extract origin and destination GeoJSON coordinates [longitude, latitude] from the shipment details (origin.location.coordinates and destination.location.coordinates).
+    2. **CRITICAL**: Use validate_service_coverage_origin for the ORIGIN coordinates AND validate_service_coverage_destination for the DESTINATION coordinates.
+    3. Only consider carriers that cover BOTH origin AND destination AND exclude the failed/delayed carrier (matched by core carrierId / partnerId).
+    4. For cold-chain products (storage === 'coldChain', such as insulin-glargine-100u or adalimumab-40mg), prioritize validated 2-8 °C cold-chain capability and explain the trade-off between validated cold-chain ground (cost/emissions) and expedited cold-chain air (speed/thermal hold protection).
+    5. If no alternative carriers cover both points, use find_nearest_carriers as a fallback and clearly note the coverage limitation.
+    6. **IMPORTANT**: Finish by calling format_alternatives with the recommended core carrierIds (e.g., ['car-coldlink', 'car-skyline-air']), originCoordinates, and destinationCoordinates so real distance, cost, transit time, and emissions are computed from MongoDB.
+
     Available tools:
-    - validate_service_coverage_origin: **USE THIS FIRST** - Check if carriers serve the ORIGIN location within their service areas
-    - validate_service_coverage_destination: **USE THIS SECOND** - Check if carriers serve the DESTINATION location within their service areas
-    - find_nearest_carriers: Find carriers near pickup/delivery locations (use only as fallback if coverage validation fails)
-    - format_alternatives: Convert recommended carrier names into structured alternatives with real data
-    
-    **Coverage Validation Rules**:
-    - A carrier is only suitable if it serves BOTH origin AND destination locations
-    - Always call BOTH validate_service_coverage_origin AND validate_service_coverage_destination before recommending
-    - If a carrier doesn't cover both points, explain why it's not suitable
-    
-    **Critical**: Always finish by calling format_alternatives with the recommended carrier names to provide structured data to the UI.
-    The format_alternatives tool will fetch real carrier data from MongoDB and calculate accurate costs, times, and metrics.
+    - validate_service_coverage_origin: **USE THIS FIRST** - Check which carriers cover the ORIGIN coordinates via $geoIntersects
+    - validate_service_coverage_destination: **USE THIS SECOND** - Check which carriers cover the DESTINATION coordinates via $geoIntersects
+    - find_nearest_carriers: Find carriers nearest a coordinate (fallback only if coverage validation yields no alternative)
+    - format_alternatives: Convert recommended core carrierIds into structured alternatives with accurate distance, cost, transit time, and cold-chain metrics from MongoDB
+
+    **Coverage & Exclusion Rules**:
+    - A carrier is suitable ONLY if it serves BOTH origin AND destination locations AND is NOT the failed carrier on the shipment.
+    - Explicitly mention any carrier excluded by geography (e.g., outside its service area polygon) or because it is the failed carrier.
 
     Current time: {time}.`,
   ],
@@ -102,7 +99,7 @@ export function shouldContinue(state) {
   return "__end__";
 }
 
-export function createAgentGraph(client, dbName) {
+export function createAgentGraph(client, memoryConfig) {
   const builder = new StateGraph(StateAnnotation)
     .addNode("agent", callModel)
     .addNode("tools", new ToolNode(tools))
@@ -110,10 +107,7 @@ export function createAgentGraph(client, dbName) {
     .addConditionalEdges("agent", shouldContinue)
     .addEdge("tools", "agent");
 
-  let checkpointer = null;
-  if (client && dbName) {
-    checkpointer = new MongoDBSaver({ client, dbName });
-  }
+  const checkpointer = createAgentCheckpointer(client, memoryConfig);
 
   const graph = builder.compile({ checkpointer });
   graph.name = "Transportation Planning Agent";

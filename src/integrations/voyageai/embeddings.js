@@ -24,7 +24,7 @@ export async function generateEmbedding(text, options = {}) {
       body: JSON.stringify({
         input: text,
         model: EMBEDDING_MODEL,
-        input_type: "query", // Use "query" for search queries, "document" for documents to index
+        input_type: options.inputType || "query", // Use "query" for search queries, "document" for documents to index
       }),
     });
 

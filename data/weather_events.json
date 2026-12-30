@@ -1,158 +1,255 @@
 [
   {
-    "event_id": "WE-2024-001",
-    "type": "hurricane",
-    "name": "Hurricane Milton Aftermath",
-    "severity": "major",
-    "status": "resolved",
-    "start_date": { "$date": "2024-10-09T00:00:00Z" },
-    "end_date": { "$date": "2024-10-15T00:00:00Z" },
-    "affected_regions": ["US-South", "US-East"],
-    "affected_states": ["FL", "GA", "SC", "NC"],
-    "impact": {
-      "avg_delay_hours": 36,
-      "routes_affected": 127,
-      "carriers_impacted": ["Southern Express", "Atlantic Freight", "Coastal Logistics"],
-      "estimated_cost": 2400000
-    },
-    "recovery_time_days": 6,
-    "lessons_learned": ["Better pre-positioning needed", "Alternate route planning critical"]
-  },
-  {
-    "event_id": "WE-2024-002", 
-    "type": "winter_storm",
-    "name": "Polar Vortex 2024",
-    "severity": "severe",
-    "status": "resolved",
-    "start_date": { "$date": "2024-01-15T00:00:00Z" },
-    "end_date": { "$date": "2024-01-20T00:00:00Z" },
-    "affected_regions": ["US-North", "CA-Central"],
-    "affected_states": ["MN", "WI", "MI", "ON", "MB"],
-    "impact": {
-      "avg_delay_hours": 18,
-      "routes_affected": 89,
-      "carriers_impacted": ["Northern Freight", "Canadian Express", "Great Lakes Transport"],
-      "estimated_cost": 1800000
-    },
-    "recovery_time_days": 3,
-    "lessons_learned": ["Winter equipment mandatory", "Temperature monitoring critical"]
-  },
-  {
-    "event_id": "WE-2024-003",
-    "type": "wildfire",
-    "name": "California Fire Season Peak", 
-    "severity": "major",
-    "status": "resolved",
-    "start_date": { "$date": "2024-08-10T00:00:00Z" },
-    "end_date": { "$date": "2024-09-05T00:00:00Z" },
-    "affected_regions": ["US-West"],
-    "affected_states": ["CA", "OR", "WA"],
-    "impact": {
-      "avg_delay_hours": 24,
-      "routes_affected": 156,
-      "carriers_impacted": ["Pacific Freight", "Western Express", "Coast to Coast"],
-      "estimated_cost": 3200000
-    },
-    "recovery_time_days": 8,
-    "lessons_learned": ["Air quality monitoring needed", "Evacuation route planning essential"]
-  },
-  {
-    "event_id": "WE-2024-004",
-    "type": "flooding",
-    "name": "Mississippi River Flooding",
-    "severity": "moderate",
-    "status": "resolved", 
-    "start_date": { "$date": "2024-04-12T00:00:00Z" },
-    "end_date": { "$date": "2024-04-25T00:00:00Z" },
-    "affected_regions": ["US-Central"],
-    "affected_states": ["MO", "IL", "IA", "AR", "LA"],
-    "impact": {
-      "avg_delay_hours": 12,
-      "routes_affected": 73,
-      "carriers_impacted": ["Midwest Logistics", "River Transport", "Central Freight"],
-      "estimated_cost": 950000
-    },
-    "recovery_time_days": 4,
-    "lessons_learned": ["Bridge inspection protocols", "Alternative bridge crossings mapped"]
-  },
-  {
-    "event_id": "WE-2025-001",
-    "type": "ice_storm", 
-    "name": "Early Winter Ice Storm",
+    "event_id": "WE-2026-001",
+    "type": "extreme_heat",
+    "name": "Midsouth & Central Plains Summer Heat Dome",
     "severity": "severe",
     "status": "active",
-    "start_date": { "$date": "2025-11-12T00:00:00Z" },
-    "end_date": null,
-    "affected_regions": ["US-North", "CA-Central"],
-    "affected_states": ["NY", "VT", "NH", "ME", "QC", "ON"],
+    "start_date": {
+      "$date": "2026-07-10T00:00:00Z"
+    },
+    "end_date": {
+      "$date": "2026-07-20T00:00:00Z"
+    },
+    "affected_regions": [
+      "US-SouthCentral",
+      "US-Central",
+      "US-Mountain"
+    ],
+    "affected_states": [
+      "TN",
+      "MO",
+      "KS",
+      "CO",
+      "TX"
+    ],
     "impact": {
-      "avg_delay_hours": 22,
-      "routes_affected": 45,
-      "carriers_impacted": ["Northeast Express", "Canadian Border Transport"],
-      "estimated_cost": 1200000
+      "avg_delay_hours": 10,
+      "routes_affected": 48,
+      "affected_carrier_ids": [
+        "car-medroute-ground",
+        "car-coldlink"
+      ],
+      "carriers_impacted": [
+        "MedRoute Ground",
+        "ColdLink Temperature Controlled"
+      ],
+      "estimated_cost": 740000
     },
     "recovery_time_days": null,
-    "current_advisories": ["I-95 partially closed", "Border crossing delays expected"]
+    "current_advisories": [
+      "100–104 °F ambient highway temperatures along I-70 and I-30 strain aging single-zone reefer compressors",
+      "Unconditioned ambient trailers risk breaching 77 °F (25 °C) USP room-temperature ceiling during breakdowns"
+    ],
+    "core_version": "core-v1",
+    "core_source": "pinned"
   },
   {
-    "event_id": "WE-2025-002",
-    "type": "drought_conditions",
-    "name": "Southwest Water Crisis Impact",
+    "event_id": "WE-2026-002",
+    "type": "extreme_heat",
+    "name": "Southwest Desert Extreme Heat Warning",
+    "severity": "severe",
+    "status": "active",
+    "start_date": {
+      "$date": "2026-07-08T00:00:00Z"
+    },
+    "end_date": {
+      "$date": "2026-07-24T00:00:00Z"
+    },
+    "affected_regions": [
+      "US-Southwest"
+    ],
+    "affected_states": [
+      "AZ",
+      "NM",
+      "TX"
+    ],
+    "impact": {
+      "avg_delay_hours": 8,
+      "routes_affected": 39,
+      "affected_carrier_ids": [
+        "car-skyline-air",
+        "car-coldlink"
+      ],
+      "carriers_impacted": [
+        "Skyline Air Freight",
+        "ColdLink Temperature Controlled"
+      ],
+      "estimated_cost": 620000
+    },
+    "recovery_time_days": null,
+    "current_advisories": [
+      "112 °F cargo apron temperatures at Phoenix require covered active thermal ULD transfer shuttles",
+      "Validated dual-redundant 2–8 °C ground reefers mandatory across I-10/I-20 corridors"
+    ],
+    "core_version": "core-v1",
+    "core_source": "pinned"
+  },
+  {
+    "event_id": "WE-2026-003",
+    "type": "severe_thunderstorm",
+    "name": "Southeast Summer Thunderstorm & Ramp Wind Advisory",
+    "severity": "moderate",
+    "status": "forecasted",
+    "start_date": {
+      "$date": "2026-07-13T00:00:00Z"
+    },
+    "end_date": {
+      "$date": "2026-07-19T00:00:00Z"
+    },
+    "affected_regions": [
+      "US-Southeast"
+    ],
+    "affected_states": [
+      "GA",
+      "NC",
+      "SC",
+      "TN"
+    ],
+    "impact": {
+      "avg_delay_hours": 5,
+      "routes_affected": 31,
+      "affected_carrier_ids": [
+        "car-skyline-air",
+        "car-medroute-ground"
+      ],
+      "carriers_impacted": [
+        "Skyline Air Freight",
+        "MedRoute Ground"
+      ],
+      "estimated_cost": 360000
+    },
+    "confidence": 0.82,
+    "recommendations": [
+      "Reserve covered active thermal ULD bays at Atlanta and Charlotte air cargo terminals",
+      "Allow storm detour buffer along I-24 and I-85 corridors"
+    ],
+    "core_version": "core-v1",
+    "core_source": "pinned"
+  },
+  {
+    "event_id": "WE-2026-004",
+    "type": "heat_advisory",
+    "name": "Ohio Valley & Midwest Humidity Surge",
     "severity": "moderate",
     "status": "ongoing",
-    "start_date": { "$date": "2025-06-01T00:00:00Z" },
-    "end_date": null,
-    "affected_regions": ["US-Southwest"],
-    "affected_states": ["AZ", "NV", "UT", "NM"],
+    "start_date": {
+      "$date": "2026-07-11T00:00:00Z"
+    },
+    "end_date": {
+      "$date": "2026-07-21T00:00:00Z"
+    },
+    "affected_regions": [
+      "US-Midwest"
+    ],
+    "affected_states": [
+      "IN",
+      "IL",
+      "KY",
+      "TN"
+    ],
     "impact": {
-      "avg_delay_hours": 6,
-      "routes_affected": 34,
-      "carriers_impacted": ["Desert Logistics", "Southwest Freight"],
-      "estimated_cost": 450000
+      "avg_delay_hours": 4,
+      "routes_affected": 22,
+      "affected_carrier_ids": [
+        "car-medroute-ground",
+        "car-coldlink"
+      ],
+      "carriers_impacted": [
+        "MedRoute Ground",
+        "ColdLink Temperature Controlled"
+      ],
+      "estimated_cost": 240000
     },
     "recovery_time_days": null,
-    "current_advisories": ["Weight restrictions on certain bridges", "Increased fire danger"]
+    "current_advisories": [
+      "High summer humidity increases condensation and HVAC load during plant-to-DC loading windows"
+    ],
+    "core_version": "core-v1",
+    "core_source": "pinned"
   },
   {
-    "event_id": "WE-FORECAST-001",
-    "type": "winter_storm",
-    "name": "Thanksgiving Storm System",
+    "event_id": "WE-2026-005",
+    "type": "severe_thunderstorm",
+    "name": "Spring Plains Hail & Wind System",
     "severity": "major",
-    "status": "forecasted",
-    "start_date": { "$date": "2025-11-26T00:00:00Z" },
-    "end_date": { "$date": "2025-11-29T00:00:00Z" },
-    "affected_regions": ["US-Central", "US-East"],
-    "affected_states": ["TX", "OK", "KS", "MO", "IL", "IN", "OH"],
-    "impact": {
-      "avg_delay_hours": 28,
-      "routes_affected": 200,
-      "carriers_impacted": ["Most major carriers"],
-      "estimated_cost": 4500000
+    "status": "resolved",
+    "start_date": {
+      "$date": "2026-05-12T00:00:00Z"
     },
-    "confidence": 0.78,
-    "recommendations": [
-      "Pre-position equipment south of storm path",
-      "Advise customers of potential delays",
-      "Activate contingency routing plans"
-    ]
+    "end_date": {
+      "$date": "2026-05-16T00:00:00Z"
+    },
+    "affected_regions": [
+      "US-Central",
+      "US-SouthCentral"
+    ],
+    "affected_states": [
+      "KS",
+      "OK",
+      "TX",
+      "CO"
+    ],
+    "impact": {
+      "avg_delay_hours": 12,
+      "routes_affected": 44,
+      "affected_carrier_ids": [
+        "car-medroute-ground",
+        "car-coldlink"
+      ],
+      "carriers_impacted": [
+        "MedRoute Ground",
+        "ColdLink Temperature Controlled"
+      ],
+      "estimated_cost": 580000
+    },
+    "recovery_time_days": 3,
+    "lessons_learned": [
+      "Pre-stage dual-redundant cold-chain reefers before Plains storm cells"
+    ],
+    "core_version": "core-v1",
+    "core_source": "pinned"
   },
   {
-    "event_id": "WE-SEASONAL-001",
-    "type": "hurricane_season", 
-    "name": "2025 Atlantic Hurricane Season",
-    "severity": "above_normal",
-    "status": "active",
-    "start_date": { "$date": "2025-06-01T00:00:00Z" },
-    "end_date": { "$date": "2025-11-30T00:00:00Z" },
-    "affected_regions": ["US-South", "US-East"],
-    "affected_states": ["FL", "GA", "SC", "NC", "VA", "TX", "LA", "MS", "AL"],
-    "seasonal_forecast": {
-      "named_storms": 18,
-      "hurricanes": 9,
-      "major_hurricanes": 4,
-      "confidence": 0.72
+    "event_id": "WE-2026-006",
+    "type": "tropical_depression",
+    "name": "Early Summer Southeast Coastal Rain System",
+    "severity": "moderate",
+    "status": "resolved",
+    "start_date": {
+      "$date": "2026-06-18T00:00:00Z"
     },
-    "preparedness_level": "high",
-    "monitoring_systems": ["NOAA", "Emergency Management", "Carrier Networks"]
+    "end_date": {
+      "$date": "2026-06-22T00:00:00Z"
+    },
+    "affected_regions": [
+      "US-Southeast"
+    ],
+    "affected_states": [
+      "NC",
+      "GA",
+      "SC"
+    ],
+    "impact": {
+      "avg_delay_hours": 9,
+      "routes_affected": 35,
+      "affected_carrier_ids": [
+        "car-medroute-ground",
+        "car-coldlink",
+        "car-skyline-air"
+      ],
+      "carriers_impacted": [
+        "MedRoute Ground",
+        "ColdLink Temperature Controlled",
+        "Skyline Air Freight"
+      ],
+      "estimated_cost": 490000
+    },
+    "recovery_time_days": 3,
+    "lessons_learned": [
+      "Verify dock seals and pre-trip data logger calibration ahead of heavy rain events"
+    ],
+    "core_version": "core-v1",
+    "core_source": "pinned"
   }
 ]

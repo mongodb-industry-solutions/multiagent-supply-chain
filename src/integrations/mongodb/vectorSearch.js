@@ -1,5 +1,6 @@
 import getMongoClientPromise from "./client.js";
 import { generateEmbedding } from "../voyageai/embeddings.js";
+import { getDemoDbName } from "../../lib/db/config.js";
 
 /**
  * Perform a vector similarity search using Voyage AI embeddings and MongoDB Atlas Vector Search.
@@ -20,11 +21,7 @@ export async function vectorSearch(query, dbConfig, n = 10, options = {}) {
     throw new Error("dbConfig with a valid collection string is required");
   }
   const client = await getMongoClientPromise();
-  const dbName = process.env.DATABASE_NAME;
-  if (!dbName)
-    throw new Error(
-      "DATABASE_NAME environment variable is required but not set"
-    );
+  const dbName = getDemoDbName();
   const db = client.db(dbName);
   const collection = db.collection(dbConfig.collection);
 
@@ -95,11 +92,7 @@ export async function createVectorSearchIndex(
   numDimensions = 1536
 ) {
   const client = await getMongoClientPromise();
-  const dbName = process.env.DATABASE_NAME;
-  if (!dbName)
-    throw new Error(
-      "DATABASE_NAME environment variable is required but not set"
-    );
+  const dbName = getDemoDbName();
   const db = client.db(dbName);
   const collection = db.collection(collectionName);
   const index = {
@@ -117,17 +110,20 @@ export async function createVectorSearchIndex(
     },
   };
   try {
-    const indexes = await collection.indexes();
-    if (!indexes.some((idx) => idx.name === indexName)) {
+    const existingSearchIndexes = await collection
+      .listSearchIndexes(indexName)
+      .toArray()
+      .catch(() => []);
+    if (!existingSearchIndexes.some((idx) => idx.name === indexName)) {
       const result = await collection.createSearchIndex(index);
       console.log(
-        `Created vector search index '${indexName}' on '${collectionName}':`,
+        `Created vector search index '${indexName}' on '${dbName}.${collectionName}':`,
         result
       );
       return result;
     } else {
       console.log(
-        `Index '${indexName}' already exists on '${collectionName}'.`
+        `Vector search index '${indexName}' already exists on '${dbName}.${collectionName}'.`
       );
       return null;
     }

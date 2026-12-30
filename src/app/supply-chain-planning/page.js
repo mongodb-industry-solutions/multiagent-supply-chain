@@ -44,7 +44,7 @@ export default function TransportationPlanningPage() {
         <div className="flex flex-col items-start justify-center px-6 py-4">
           <H3 className="mb-1 text-left">Supply Chain Planning</H3>
           <Description className="text-left max-w-2xl mb-2">
-            Interactive logistics network visualization with AI-powered carrier optimization and route planning.
+            Interactive US pharmaceutical distribution network map with geospatial carrier coverage validation and cold-chain rerouting.
           </Description>
         </div>
         
@@ -76,17 +76,25 @@ export default function TransportationPlanningPage() {
             {/* Inherited Shipment Info */}
             {inheritedShipment && (
               <div className="mb-4 p-3 bg-orange-50 border border-orange-200 rounded-lg">
-                <Subtitle className="text-orange-800 mb-1">🚨 Delayed Shipment Details</Subtitle>
+                <Subtitle className="text-orange-800 mb-1">Delayed Shipment Details</Subtitle>
                 <div className="text-sm text-orange-700 space-y-1">
                   <div><strong>Shipment ID:</strong> {inheritedShipment.shipment_id}</div>
+                  {(inheritedShipment.product?.name || inheritedShipment.productId) && (
+                    <div>
+                      <strong>Product:</strong> {inheritedShipment.product?.name || inheritedShipment.productId}
+                      {inheritedShipment.product?.storage === "coldChain" ? " (Cold Chain 2–8 °C)" : " (Ambient 15–25 °C)"}
+                    </div>
+                  )}
                   {inheritedShipment.origin && (
-                    <div><strong>Origin:</strong> {inheritedShipment.origin.city}, {inheritedShipment.origin.state}, {inheritedShipment.origin.country}</div>
+                    <div><strong>Origin:</strong> {inheritedShipment.origin.name || inheritedShipment.origin.city} ({inheritedShipment.origin.city}, {inheritedShipment.origin.state})</div>
                   )}
                   {inheritedShipment.destination && (
-                    <div><strong>Destination:</strong> {inheritedShipment.destination.city}, {inheritedShipment.destination.state}, {inheritedShipment.destination.country}</div>
+                    <div><strong>Destination:</strong> {inheritedShipment.destination.name || inheritedShipment.destination.city} ({inheritedShipment.destination.city}, {inheritedShipment.destination.state})</div>
                   )}
-                  <div><strong>Failed Carrier:</strong> {inheritedShipment.carrier}</div>
-                  {/* <div><strong>Root Cause:</strong> {inheritedShipment.root_cause}</div> */}
+                  <div>
+                    <strong>Failed Carrier:</strong> {inheritedShipment.carrier}
+                    {inheritedShipment.carrierId ? ` (${inheritedShipment.carrierId})` : ""}
+                  </div>
                 </div>
               </div>
             )}

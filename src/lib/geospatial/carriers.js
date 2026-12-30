@@ -1,4 +1,5 @@
 import getMongoClientPromise from '../../integrations/mongodb/client.js';
+import { getDemoDbName } from '../db/config.js';
 
 /**
  * Find the nearest carriers to a specific location using MongoDB geospatial queries
@@ -12,7 +13,7 @@ import getMongoClientPromise from '../../integrations/mongodb/client.js';
 export async function findNearestCarriers(longitude, latitude, maxDistanceKm = 2000, limit = 5) {
   try {
     const client = await getMongoClientPromise();
-    const db = client.db(process.env.DATABASE_NAME);
+    const db = client.db(getDemoDbName());
     const carriersCollection = db.collection('carriers');
 
     // MongoDB $geoNear aggregation pipeline for geospatial search
@@ -71,7 +72,7 @@ export async function findNearestCarriers(longitude, latitude, maxDistanceKm = 2
 export async function findCarriersForLocation(longitude, latitude) {
   try {
     const client = await getMongoClientPromise();
-    const db = client.db(process.env.DATABASE_NAME);
+    const db = client.db(getDemoDbName());
     const carriersCollection = db.collection('carriers');
 
     // MongoDB $geoWithin query to find carriers serving this location

@@ -4,12 +4,12 @@ import {
   MessagesPlaceholder,
 } from "@langchain/core/prompts";
 import { HumanMessage } from "@langchain/core/messages";
-import { MongoDBSaver } from "@langchain/langgraph-checkpoint-mongodb";
 import { createBedrockClient } from "../../integrations/bedrock/chat.js";
+import { createAgentCheckpointer } from "../../lib/db/checkpointer.js";
 import { StateAnnotation } from "./state.js";
 import {
   retrieveWeatherEvents,
-  retrieveBorderIncidents,
+  retrieveColdChainIncidents,
   retrieveCarrierPerformance,
 } from "./tools.js";
 
@@ -23,29 +23,34 @@ function extractRouteParams(content) {
   }
 
   // Message shape: { route: <riskAnalysisData>, weights: {...} }
-  // riskAnalysisData shape: { carrier, route: { origin, destination }, estimated_delivery, shipment_date, ... }
   const data = parsed.route || {};
   const nestedRoute = data.route || {};
 
   const origin = nestedRoute.origin || {};
   const destination = nestedRoute.destination || {};
+  const carrierId = data.carrierId || data.partnerId || data.carrier_id || "";
   const carrier = data.carrier || "";
+  const productId = data.productId || data.product?.productId || "";
+  const storage = data.product?.storage || data.storage || "coldChain";
   const rawDate =
     data.estimated_delivery || data.shipment_date || data.created_at;
   const date =
     typeof rawDate === "string"
       ? rawDate
       : rawDate?.$date ?? new Date().toISOString();
-  const border =
-    origin.country &&
-    destination.country &&
-    origin.country.toLowerCase() !== destination.country.toLowerCase()
-      ? `${origin.country}-${destination.country}`
-      : "";
 
   const weights = parsed.weights || {};
 
-  return { origin, destination, carrier, date, border, weights };
+  return {
+    origin,
+    destination,
+    carrierId,
+    carrier,
+    productId,
+    storage,
+    date,
+    weights,
+  };
 }
 
 // Node 1: fetch all tool data in parallel — no LLM call
@@ -53,20 +58,37 @@ async function fetchData(state, config) {
   const lastMessage = state.messages[state.messages.length - 1];
   const content =
     typeof lastMessage.content === "string" ? lastMessage.content : "";
-  const { origin, destination, carrier, date, border, weights } =
-    extractRouteParams(content);
+  const {
+    origin,
+    destination,
+    carrierId,
+    carrier,
+    productId,
+    storage,
+    date,
+    weights,
+  } = extractRouteParams(content);
 
-  const [weatherResults, borderResults, carrierResults] = await Promise.all([
+  const [weatherResults, coldChainResults, carrierResults] = await Promise.all([
     retrieveWeatherEvents.invoke(
       { origin, destination, date, name: "retrieve_weather_events" },
       config
     ),
-    retrieveBorderIncidents.invoke(
-      { border: border || "N/A", date, name: "retrieve_border_incidents" },
+    retrieveColdChainIncidents.invoke(
+      {
+        carrierId: carrierId || carrier,
+        productId,
+        storage,
+        name: "retrieve_cold_chain_incidents",
+      },
       config
     ),
     retrieveCarrierPerformance.invoke(
-      { carrier, name: "retrieve_carrier_performance" },
+      {
+        carrierId: carrierId || carrier,
+        carrier,
+        name: "retrieve_carrier_performance",
+      },
       config
     ),
   ]);
@@ -78,7 +100,7 @@ async function fetchData(state, config) {
   return {
     messages: [
       new HumanMessage(
-        `Current risk weights:\n${currentWeights}\n\nData retrieved:\nWeather Events: ${weatherResults}\nBorder Incidents: ${borderResults}\nCarrier Performance: ${carrierResults}`
+        `Route context: ${origin.city || "Origin"}, ${origin.state || ""} (${origin.siteId || ""}) -> ${destination.city || "Destination"}, ${destination.state || ""} (${destination.siteId || ""}), carrier=${carrier} (${carrierId}), product=${productId} (storage=${storage}).\n\nCurrent risk weights:\n${currentWeights}\n\nData retrieved:\nWeather Events: ${weatherResults}\nCold-Chain & Compliance Incidents: ${coldChainResults}\nCarrier Performance: ${carrierResults}`
       ),
     ],
   };
@@ -87,9 +109,9 @@ async function fetchData(state, config) {
 const analyzePrompt = ChatPromptTemplate.fromMessages([
   [
     "system",
-    `You are a supply chain risk analysis expert. Be concise.
-Based on the weather events, border incidents, and carrier performance data provided, write a brief risk analysis (3-5 sentences).
-End with a JSON block using exactly these keys: carrierReliability, routeComplexity, weatherPatterns, borderCrossing.
+    `You are a pharmaceutical supply chain and cold-chain risk analysis expert for Meridian Pharma Distribution. Be concise.
+Based on the domestic US weather events, cold-chain thermal/cGDP compliance incidents, and carrier performance history provided, write a brief risk analysis (3-5 sentences) tailored to pharmaceutical distribution.
+End with a JSON block using exactly these keys: carrierReliability, routeComplexity, weatherPatterns, coldChainExcursion.
 Each value: {{"suggestedWeight": <number 0-1>, "reason": "<short string>"}}.
 IMPORTANT: The current weights are shown in the message. For any factor whose current weight is already 0.8 or higher, you MUST keep suggestedWeight at or below its current value. Never suggest a higher value for those factors.`,
   ],
@@ -109,12 +131,14 @@ async function analyze(state) {
   } catch (error) {
     console.error("Error in risk analysis:", error);
     return {
-      messages: [{ role: "ai", content: "Error analyzing risk. Please try again." }],
+      messages: [
+        { role: "ai", content: "Error analyzing risk. Please try again." },
+      ],
     };
   }
 }
 
-export function createAgentGraph(client, dbName) {
+export function createAgentGraph(client, memoryConfig) {
   const builder = new StateGraph(StateAnnotation)
     .addNode("fetchData", fetchData)
     .addNode("analyze", analyze)
@@ -122,10 +146,7 @@ export function createAgentGraph(client, dbName) {
     .addEdge("fetchData", "analyze")
     .addEdge("analyze", "__end__");
 
-  let checkpointer = null;
-  if (client && dbName) {
-    checkpointer = new MongoDBSaver({ client, dbName });
-  }
+  const checkpointer = createAgentCheckpointer(client, memoryConfig);
 
   const graph = builder.compile({ checkpointer });
   graph.name = "Risk Analysis Agent";

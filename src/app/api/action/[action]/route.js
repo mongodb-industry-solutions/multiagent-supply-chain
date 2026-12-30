@@ -1,15 +1,11 @@
 import getMongoClientPromise from "@/integrations/mongodb/client.js";
+import { getDemoDbName } from "@/lib/db/config.js";
 import { NextResponse } from "next/server";
 import { EJSON } from "bson";
 
 export async function POST(req, { params }) {
   try {
-    const database = process.env.DATABASE_NAME;
-    if (!database) {
-      throw new Error(
-        "DATABASE_NAME environment variable is required but not set"
-      );
-    }
+    const database = getDemoDbName();
 
     const { action } = await params;
     const requestText = await req.text();

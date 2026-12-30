@@ -1,5 +1,6 @@
 import { tool } from "@langchain/core/tools";
 import getMongoClientPromise from "@/integrations/mongodb/client";
+import { getDemoDbName } from "@/lib/db/config";
 
 const parseStateCode = (value) => {
 	if (!value) return null;
@@ -26,6 +27,7 @@ const ACTIVE_STATUSES = ["active", "ongoing", "forecasted"];
 
 const WEATHER_PROJECTION = {
 	_id: 0,
+	event_id: 1,
 	type: 1,
 	name: 1,
 	severity: 1,
@@ -34,10 +36,16 @@ const WEATHER_PROJECTION = {
 	start_date: 1,
 	end_date: 1,
 	"impact.avg_delay_hours": 1,
+	"impact.affected_carrier_ids": 1,
+	current_advisories: 1,
 };
 
 const INCIDENT_PROJECTION = {
 	_id: 0,
+	incident_id: 1,
+	shipment_id: 1,
+	productId: 1,
+	carrierId: 1,
 	type: 1,
 	severity: 1,
 	title: 1,
@@ -45,17 +53,24 @@ const INCIDENT_PROJECTION = {
 	reported_at: 1,
 	affected_carrier: 1,
 	estimated_delay_hours: 1,
+	temperature_log: 1,
 	status: 1,
 	tags: 1,
-	"location.checkpoint": 1,
+	"location.corridor": 1,
 };
 
 const SHIPMENT_PROJECTION = {
 	_id: 0,
+	shipment_id: 1,
 	status: 1,
+	productId: 1,
+	carrierId: 1,
 	carrier: 1,
+	delay_reason: 1,
+	"origin.siteId": 1,
 	"origin.city": 1,
 	"origin.state": 1,
+	"destination.siteId": 1,
 	"destination.city": 1,
 	"destination.state": 1,
 	estimated_delivery: 1,
@@ -67,8 +82,7 @@ export const retrieveWeatherEvents = tool(
 	async ({ origin, destination, date, n = 3 }) => {
 		try {
 			const client = await getMongoClientPromise();
-			const dbName = process.env.DATABASE_NAME;
-			const db = client.db(dbName);
+			const db = client.db(getDemoDbName());
 
 			let analysisDate;
 			if (!date) {
@@ -146,7 +160,7 @@ export const retrieveWeatherEvents = tool(
 	{
 		name: "retrieve_weather_events",
 		description:
-			"Retrieve relevant weather or seasonal events affecting the origin/destination states near the shipment date.",
+			"Retrieve relevant US weather or thermal events affecting the origin/destination states near the shipment date.",
 		schema: {
 			type: "object",
 			properties: {
@@ -218,7 +232,7 @@ export const extractWeightRecommendation = tool(
 				},
 				weightType: {
 					type: "string",
-					description: "The type of weight to check (e.g., 'weather', 'border delays').",
+					description: "The type of weight to check (e.g., 'weather', 'cold chain').",
 				},
 			},
 			required: ["analysis", "weightType", "name"],
@@ -226,22 +240,26 @@ export const extractWeightRecommendation = tool(
 	}
 );
 
-// Query historical border crossing incidents for the route
-export const retrieveBorderIncidents = tool(
-	async ({ border, date, n = 3 }) => {
+// Query historical cold-chain thermal & cGDP compliance incidents
+export const retrieveColdChainIncidents = tool(
+	async ({ carrierId, productId, storage = "coldChain", n = 4 }) => {
 		try {
 			const client = await getMongoClientPromise();
-			const dbName = process.env.DATABASE_NAME;
-			const db = client.db(dbName);
+			const db = client.db(getDemoDbName());
+
+			const orClauses = [
+				{ tags: { $in: ["cold_chain", "temperature_excursion", "thermal_container", "cgdp_compliance"] } },
+			];
+			if (carrierId) {
+				orClauses.push({ carrierId }, { affected_carrier: carrierId });
+			}
+			if (productId) {
+				orClauses.push({ productId });
+			}
 
 			const incidents = await db
 				.collection("incidents")
-				.find({
-					$or: [
-						{ tags: "border_crossing" },
-						{ "location.checkpoint": { $regex: border || "", $options: "i" } },
-					],
-				})
+				.find({ $or: orClauses })
 				.sort({ reported_at: -1 })
 				.limit(n)
 				.project(INCIDENT_PROJECTION)
@@ -249,40 +267,54 @@ export const retrieveBorderIncidents = tool(
 
 			return JSON.stringify(incidents);
 		} catch (error) {
-			console.error("[retrieveBorderIncidents] Error:", error);
+			console.error("[retrieveColdChainIncidents] Error:", error);
 			return JSON.stringify({ error: error.message || String(error), incidents: [] });
 		}
 	},
 	{
-		name: "retrieve_border_incidents",
-		description: "Retrieve recent border crossing incidents for a given border and date.",
+		name: "retrieve_cold_chain_incidents",
+		description:
+			"Retrieve recent cold-chain temperature excursion, thermal container, and cGDP compliance incidents for the selected carrier or product.",
 		schema: {
 			type: "object",
 			properties: {
 				name: {
 					type: "string",
 					description: "Name of the tool for identification purposes",
-					enum: ["retrieve_border_incidents"],
+					enum: ["retrieve_cold_chain_incidents"],
 				},
-				border: { type: "string", description: "Border crossing name or code" },
-				date: { type: "string", description: "ISO date string" },
-				n: { type: "number", description: "Number of incidents to return", default: 3 },
+				carrierId: {
+					type: "string",
+					description: "Core carrier partnerId (e.g. 'car-coldlink', 'car-skyline-air')",
+				},
+				productId: {
+					type: "string",
+					description: "Core productId (e.g. 'insulin-glargine-100u')",
+				},
+				storage: {
+					type: "string",
+					description: "Product storage class ('coldChain' or 'ambient')",
+				},
+				n: { type: "number", description: "Number of incidents to return", default: 4 },
 			},
-			required: ["border", "date", "name"],
+			required: ["name"],
 		},
 	}
 );
 
-// Get carrier reliability history
+// Get carrier reliability history joined on core carrierId
 export const retrieveCarrierPerformance = tool(
-	async ({ carrier, n = 3 }) => {
+	async ({ carrierId, carrier, n = 4 }) => {
 		try {
 			const client = await getMongoClientPromise();
-			const dbName = process.env.DATABASE_NAME;
-			const db = client.db(dbName);
+			const db = client.db(getDemoDbName());
+			const lookupValue = carrierId || carrier;
+			const query = lookupValue
+				? { $or: [{ carrierId: lookupValue }, { carrier: lookupValue }] }
+				: {};
 			const shipments = await db
 				.collection("shipments")
-				.find({ carrier })
+				.find(query)
 				.sort({ created_at: -1 })
 				.limit(n)
 				.project(SHIPMENT_PROJECTION)
@@ -295,7 +327,8 @@ export const retrieveCarrierPerformance = tool(
 	},
 	{
 		name: "retrieve_carrier_performance",
-		description: "Retrieve recent shipment performance for a specific carrier.",
+		description:
+			"Retrieve recent pharmaceutical shipment performance for a specific carrier using core carrierId (partnerId).",
 		schema: {
 			type: "object",
 			properties: {
@@ -304,10 +337,14 @@ export const retrieveCarrierPerformance = tool(
 					description: "Name of the tool for identification purposes",
 					enum: ["retrieve_carrier_performance"],
 				},
-				carrier: { type: "string", description: "Carrier name" },
-				n: { type: "number", description: "Number of shipments to return", default: 3 },
+				carrierId: {
+					type: "string",
+					description: "Core carrier partnerId (e.g. 'car-coldlink')",
+				},
+				carrier: { type: "string", description: "Optional carrier display name" },
+				n: { type: "number", description: "Number of shipments to return", default: 4 },
 			},
-			required: ["carrier", "name"],
+			required: ["name"],
 		},
 	}
 );

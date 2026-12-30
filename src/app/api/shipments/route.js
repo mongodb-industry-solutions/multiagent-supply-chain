@@ -1,12 +1,10 @@
 import getMongoClientPromise from "@/integrations/mongodb/client.js";
+import { getDemoDbName } from "@/lib/db/config.js";
 import { NextResponse } from "next/server";
 
 export async function GET(req) {
   try {
-    const database = process.env.DATABASE_NAME;
-    if (!database) {
-      throw new Error("DATABASE_NAME environment variable is required but not set");
-    }
+    const database = getDemoDbName();
 
     // Get query parameters
     const { searchParams } = new URL(req.url);

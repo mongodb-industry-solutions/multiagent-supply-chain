@@ -6,19 +6,25 @@ import { useEffect } from 'react'
 
 export default function LogisticsMap({ warehouses = [], carriers = [], feasibleCarriers = [], inheritedShipment = null }) {
 
-  
-  // Simple city coordinates lookup
-  const getCityCoordinates = (city, state, country) => {
-    const locations = {
-      'Los Angeles, CA, US': [34.0522, -118.2437],
-      'Monterrey, Nuevo León, MX': [25.6866, -100.3161],
-      'Chicago, IL, US': [41.8781, -87.6298],
-      'Toronto, ON, CA': [43.6532, -79.3832],
-      'Mexico City, CDMX, MX': [19.4326, -99.1332]
-    };
-    
-    const key = `${city}, ${state}, ${country}`;
-    return locations[key] || null;
+  // Resolve [lat, lng] directly from core site GeoJSON coordinates (with warehouse siteId lookup fallback)
+  const resolveEndpointCoords = (endpoint) => {
+    if (!endpoint) return null;
+    const directCoords =
+      endpoint.location?.coordinates ||
+      endpoint.coordinates?.coordinates;
+    if (Array.isArray(directCoords) && directCoords.length === 2) {
+      return [directCoords[1], directCoords[0]]; // GeoJSON [lng, lat] -> Leaflet [lat, lng]
+    }
+    if (endpoint.siteId && Array.isArray(warehouses)) {
+      const site = warehouses.find(
+        (w) => w.siteId === endpoint.siteId || w.warehouse_id === endpoint.siteId
+      );
+      const siteCoords = site?.location?.coordinates?.coordinates;
+      if (Array.isArray(siteCoords) && siteCoords.length === 2) {
+        return [siteCoords[1], siteCoords[0]];
+      }
+    }
+    return null;
   };
   
 
@@ -106,8 +112,8 @@ export default function LogisticsMap({ warehouses = [], carriers = [], feasibleC
     return colors[index % colors.length];
   };
 
-  // Default center (shifted north to show more Mexico)
-  const defaultCenter = [29.0, -100.0]
+  // Default center across the US pharmaceutical distribution network (Durham NC to Phoenix AZ)
+  const defaultCenter = [36.2, -95.0]
   const defaultZoom = 4
 
   return (
@@ -122,7 +128,7 @@ export default function LogisticsMap({ warehouses = [], carriers = [], feasibleC
           url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
         />
         
-        {/* Render Warehouse Markers */}
+        {/* Render Core Site / Facility Markers */}
         {!inheritedShipment && Array.isArray(warehouses) && warehouses.map((warehouse) => {
           const lat = warehouse.location?.coordinates?.lat || warehouse.location?.coordinates?.coordinates?.[1]
           const lng = warehouse.location?.coordinates?.lng || warehouse.location?.coordinates?.coordinates?.[0]
@@ -131,17 +137,19 @@ export default function LogisticsMap({ warehouses = [], carriers = [], feasibleC
           
           return (
             <Marker
-              key={warehouse.warehouse_id}
+              key={warehouse.siteId || warehouse.warehouse_id}
               position={[lat, lng]}
               icon={warehouseIcon}
             >
               <Popup>
                 <div className="text-sm">
-                  <h3 className="font-semibold text-blue-600">🏭 {warehouse.name}</h3>
+                  <h3 className="font-semibold text-blue-600">{warehouse.name}</h3>
                   <p className="text-gray-600">{warehouse.location.city}, {warehouse.location.state}</p>
-                  <p className="text-xs text-gray-500">Hub: {warehouse.location.hub_code}</p>
+                  <p className="text-xs text-gray-500">
+                    Site: {warehouse.siteId || warehouse.warehouse_id} ({warehouse.type || warehouse.location.hub_code})
+                  </p>
                   <div className="mt-2">
-                    <p className="text-xs"><strong>Capacity:</strong> {warehouse.capacity?.max_volume_sqft?.toLocaleString()} sqft</p>
+                    <p className="text-xs"><strong>Cold Storage:</strong> {warehouse.capacity?.cold_storage_sqft?.toLocaleString()} sqft</p>
                     <p className="text-xs"><strong>Utilization:</strong> {(warehouse.capacity?.current_utilization * 100)?.toFixed(0)}%</p>
                   </div>
                 </div>
@@ -159,17 +167,19 @@ export default function LogisticsMap({ warehouses = [], carriers = [], feasibleC
           
           return (
             <Marker
-              key={carrier.carrier_id}
+              key={carrier.partnerId || carrier.carrier_id}
               position={[lat, lng]}
               icon={carrierIcon}
             >
               <Popup>
                 <div className="text-sm">
-                  <h3 className="font-semibold text-green-600">🚛 {carrier.name}</h3>
+                  <h3 className="font-semibold text-green-600">{carrier.name}</h3>
                   <p className="text-gray-600">{carrier.headquarters.city}, {carrier.headquarters.state}</p>
-                  <p className="text-xs text-gray-500">Type: {carrier.type}</p>
+                  <p className="text-xs text-gray-500">
+                    Partner ID: {carrier.partnerId || carrier.carrier_id} · SCAC: {carrier.scac || "N/A"}
+                  </p>
                   <div className="mt-2">
-                    <p className="text-xs"><strong>Fleet:</strong> {carrier.fleet?.total_vehicles} vehicles</p>
+                    <p className="text-xs"><strong>Fleet:</strong> {carrier.fleet?.total_vehicles} units ({carrier.type})</p>
                     <p className="text-xs"><strong>Cost/mile:</strong> ${carrier.performance_metrics?.cost_per_mile}</p>
                     <p className="text-xs"><strong>Reliability:</strong> {carrier.performance_metrics?.reliability_score}/10</p>
                   </div>
@@ -190,18 +200,20 @@ export default function LogisticsMap({ warehouses = [], carriers = [], feasibleC
           
           return (
             <Marker
-              key={`feasible-${carrier.carrier_id || index}`}
+              key={`feasible-${carrier.partnerId || carrier.carrier_id || index}`}
               position={[lat, lng]}
               icon={createCarrierIcon(carrierColor, index)}
             >
               <Popup>
                 <div className="text-sm">
-                  <h3 className="font-semibold" style={{color: carrierColor}}>🎯 {carrier.name}</h3>
-                  <p className="text-orange-500 text-xs font-medium mb-1">✅ RECOMMENDED ALTERNATIVE</p>
+                  <h3 className="font-semibold" style={{color: carrierColor}}>{carrier.name}</h3>
+                  <p className="text-orange-500 text-xs font-medium mb-1">RECOMMENDED ALTERNATIVE</p>
                   <p className="text-gray-600">{carrier.headquarters.city}, {carrier.headquarters.state}</p>
-                  <p className="text-xs text-gray-500">Type: {carrier.type}</p>
+                  <p className="text-xs text-gray-500">
+                    Partner ID: {carrier.partnerId || carrier.carrier_id} · Type: {carrier.type}
+                  </p>
                   <div className="mt-2">
-                    <p className="text-xs"><strong>Fleet:</strong> {carrier.fleet?.total_vehicles} vehicles</p>
+                    <p className="text-xs"><strong>Fleet:</strong> {carrier.fleet?.total_vehicles} units</p>
                     <p className="text-xs"><strong>Cost/mile:</strong> ${carrier.performance_metrics?.cost_per_mile}</p>
                     <p className="text-xs"><strong>Reliability:</strong> {carrier.performance_metrics?.reliability_score}/10</p>
                   </div>
@@ -225,7 +237,7 @@ export default function LogisticsMap({ warehouses = [], carriers = [], feasibleC
             
             return (
               <Polygon
-                key={`${carrier.carrier_id || index}-polygon`}
+                key={`${carrier.partnerId || carrier.carrier_id || index}-polygon`}
                 positions={polygonCoords}
                 pathOptions={{
                   color: carrierColor,
@@ -238,11 +250,11 @@ export default function LogisticsMap({ warehouses = [], carriers = [], feasibleC
                 <Popup>
                   <div className="text-sm">
                     <h3 className="font-semibold" style={{color: carrierColor}}>
-                      🎯 {carrier.name} Coverage Area
+                      {carrier.name} Coverage Area
                     </h3>
-                    <p className="text-gray-600">Service Region</p>
+                    <p className="text-gray-600">{carrier.partnerId || carrier.carrier_id}</p>
                     <p className="text-xs text-gray-500">Type: {carrier.type}</p>
-                    <p className="text-xs text-orange-500 font-medium">✅ RECOMMENDED</p>
+                    <p className="text-xs text-orange-500 font-medium">RECOMMENDED</p>
                   </div>
                 </Popup>
               </Polygon>
@@ -256,16 +268,8 @@ export default function LogisticsMap({ warehouses = [], carriers = [], feasibleC
         {inheritedShipment && 
          inheritedShipment.origin && 
          inheritedShipment.destination && (() => {
-           const originCoords = getCityCoordinates(
-             inheritedShipment.origin.city, 
-             inheritedShipment.origin.state, 
-             inheritedShipment.origin.country
-           );
-           const destCoords = getCityCoordinates(
-             inheritedShipment.destination.city, 
-             inheritedShipment.destination.state, 
-             inheritedShipment.destination.country
-           );
+           const originCoords = resolveEndpointCoords(inheritedShipment.origin);
+           const destCoords = resolveEndpointCoords(inheritedShipment.destination);
            
            if (!originCoords || !destCoords) return false;
            
@@ -278,8 +282,8 @@ export default function LogisticsMap({ warehouses = [], carriers = [], feasibleC
                >
                  <Popup>
                    <div className="text-sm">
-                     <h3 className="font-semibold text-red-600">🏁 Origin</h3>
-                     <p className="text-gray-600">{inheritedShipment.origin.city}, {inheritedShipment.origin.state}</p>
+                     <h3 className="font-semibold text-red-600">Origin: {inheritedShipment.origin.name || inheritedShipment.origin.city}</h3>
+                     <p className="text-gray-600">{inheritedShipment.origin.city}, {inheritedShipment.origin.state} ({inheritedShipment.origin.siteId})</p>
                      <p className="text-xs text-gray-500">Shipment: {inheritedShipment.shipment_id}</p>
                      <p className="text-xs text-red-500 font-medium">Status: Delayed</p>
                    </div>
@@ -293,8 +297,8 @@ export default function LogisticsMap({ warehouses = [], carriers = [], feasibleC
                >
                  <Popup>
                    <div className="text-sm">
-                     <h3 className="font-semibold text-green-600">🎯 Destination</h3>
-                     <p className="text-gray-600">{inheritedShipment.destination.city}, {inheritedShipment.destination.state}</p>
+                     <h3 className="font-semibold text-green-600">Destination: {inheritedShipment.destination.name || inheritedShipment.destination.city}</h3>
+                     <p className="text-gray-600">{inheritedShipment.destination.city}, {inheritedShipment.destination.state} ({inheritedShipment.destination.siteId})</p>
                      <p className="text-xs text-gray-500">Shipment: {inheritedShipment.shipment_id}</p>
                      <p className="text-xs text-red-500 font-medium">Status: Delayed</p>
                    </div>

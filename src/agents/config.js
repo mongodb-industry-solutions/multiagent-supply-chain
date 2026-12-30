@@ -17,7 +17,7 @@ export const AGENTS = [
     name: "Risk Analysis Agent",
     createGraph: createRiskAnalysisAgentGraph,
     description:
-      "Evaluates shipment risk using weather, border incidents, carrier history, and route complexity.",
+      "Evaluates pharmaceutical route risk using weather events, cold-chain thermal incidents, carrier reliability, and corridor complexity.",
   },
   // {
   //   id: "supervisor",
@@ -30,13 +30,15 @@ export const AGENTS = [
     id: "root-cause-analysis",
     name: "Root Cause Analysis Agent",
     createGraph: createRootCauseAgentGraph,
-    description: "Analyzes delayed shipments and generates detailed incident reports with root cause analysis.",
+    description:
+      "Analyzes delayed pharmaceutical shipments using carrier history and QA vector search to generate incident reports.",
   },
   {
     id: "transportation-planning",
     name: "Transportation Planning Agent",
     createGraph: createTransportationAgentGraph,
-    description: "Finds alternative carriers and routes for delayed shipments using geospatial optimization.",
+    description:
+      "Finds geographically validated alternative carriers and cold-chain routes for delayed shipments using geospatial queries.",
   },
 ];
 

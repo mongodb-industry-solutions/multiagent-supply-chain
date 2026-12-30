@@ -4,8 +4,8 @@ import {
   ChatPromptTemplate,
   MessagesPlaceholder,
 } from "@langchain/core/prompts";
-import { MongoDBSaver } from "@langchain/langgraph-checkpoint-mongodb";
 import { createBedrockClient } from "../../integrations/bedrock/chat.js";
+import { createAgentCheckpointer } from "../../lib/db/checkpointer.js";
 import { StateAnnotation } from "./state.js";
 import { getTools } from "./tools.js";
 
@@ -31,7 +31,7 @@ export async function callModel(state, config) {
   const prompt = ChatPromptTemplate.fromMessages([
     [
       "system",
-      `You are a helpful AI assistant for predictive maintenance. Use the provided tools when appropriate.
+      `You are a helpful AI assistant for pharmaceutical supply chain logistics. Use the provided tools when appropriate.
       If you have the final answer, start your response with FINAL ANSWER.
       Current time: {time}.`,
     ],
@@ -84,7 +84,7 @@ export function shouldContinue(state) {
   return "__end__";
 }
 
-export function createAgentGraph(client, dbName) {
+export function createAgentGraph(client, memoryConfig) {
   const builder = new StateGraph(StateAnnotation)
     .addNode("agent", callModel)
     .addNode("tools", toolNode)
@@ -92,13 +92,10 @@ export function createAgentGraph(client, dbName) {
     .addConditionalEdges("agent", shouldContinue)
     .addEdge("tools", "agent");
 
-  let checkpointer = null;
-  if (client && dbName) {
-    checkpointer = new MongoDBSaver({ client, dbName });
-  }
+  const checkpointer = createAgentCheckpointer(client, memoryConfig);
 
   const graph = builder.compile({ checkpointer });
-  graph.name = "Predictive Maintenance Test Agent";
+  graph.name = "Pharma Logistics Test Agent";
 
   return graph;
 }

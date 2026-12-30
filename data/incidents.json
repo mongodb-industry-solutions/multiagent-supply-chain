@@ -1,206 +1,325 @@
 [
   {
-    "incident_id": "INC-2025-001",
-    "shipment_id": "LL-2025-002",
-    "type": "delay",
-    "severity": "medium",
-    "title": "Border Inspection Hold - Toronto Delivery",
-    "description": "Shipment LL-2025-002 held at US-Canada border for extended customs inspection. Auto parts require additional documentation verification.",
-    "location": {
-      "checkpoint": "Peace Bridge Border Crossing",
-      "address": "Rainbow Blvd, Niagara Falls, NY 14303",
-      "coordinates": { "lat": 43.0896, "lng": -78.9192 }
-    },
-    "reported_by": "carrier",
-    "reported_at": { "$date": "2025-10-27T08:30:00Z" },
-    "affected_carrier": "Northern Freight",
-    "estimated_delay_hours": 8,
-    "status": "open",
-    "customer_notified": true,
-    "tags": ["border_crossing", "documentation", "customs"]
-  },
-  {
-    "incident_id": "INC-2025-002",
-    "shipment_id": "LL-2025-005",
-    "type": "delay",
+    "incident_id": "INC-2026-001",
+    "shipment_id": "PHM-2026-001",
+    "productId": "insulin-glargine-100u",
+    "carrierId": "car-medroute-ground",
+    "affected_carrier": "MedRoute Ground",
+    "siteId": "dc-mem",
+    "type": "cold_chain",
     "severity": "high",
-    "title": "Severe Weather Impact - Medical Supplies",
-    "description": "Heavy snowstorm affecting Toronto-Los Angeles route. Medical supplies shipment experiencing significant delays due to unsafe driving conditions.",
+    "title": "Reefer Compressor Fault - Insulin glargine 100 units/mL pen",
+    "description": "Shipment PHM-2026-001 carrying Insulin glargine 100 units/mL pen from Memphis Distribution Center to Summit Health Pharmacy Denver experienced a trailer refrigeration compressor fault on I-70 in Kansas amid 102 °F Plains heat. Cabin temperature trended from 4.8 °C toward 7.9 °C, requiring emergency thermal staging and backup carrier transfer.",
     "location": {
-      "region": "Northern Ontario",
-      "address": "Highway 17, Thunder Bay, ON",
-      "coordinates": { "lat": 48.3809, "lng": -89.2477 }
+      "corridor": "I-70 West Cold-Chain Corridor",
+      "city": "Salina",
+      "state": "KS",
+      "coordinates": {
+        "lat": 38.8403,
+        "lng": -97.6114
+      }
     },
-    "reported_by": "carrier",
-    "reported_at": { "$date": "2025-10-26T14:15:00Z" },
-    "affected_carrier": "MedTrans International",
-    "estimated_delay_hours": 12,
-    "weather_conditions": {
-      "condition": "heavy_snow",
-      "visibility": "poor",
-      "temperature": -8,
-      "wind_speed": 45
+    "reported_by": "telemetry_gateway",
+    "reported_at": {
+      "$date": "2026-07-14T13:15:00Z"
+    },
+    "estimated_delay_hours": 10,
+    "temperature_log": {
+      "required_range": "2–8 °C",
+      "recorded_max": "7.9 °C",
+      "duration_minutes": 95,
+      "equipment_id": "MRTG-REEFER-114"
     },
     "status": "open",
     "customer_notified": true,
-    "tags": ["weather", "safety", "medical", "priority"]
+    "tags": [
+      "cold_chain",
+      "temperature_excursion",
+      "extreme_heat",
+      "mechanical",
+      "biologics",
+      "priority"
+    ],
+    "core_version": "core-v1",
+    "core_source": "pinned"
   },
   {
-    "incident_id": "INC-2025-003",
-    "shipment_id": "LL-2025-008",
+    "incident_id": "INC-2026-002",
+    "shipment_id": "PHM-2026-002",
+    "productId": "metformin-500mg",
+    "carrierId": "car-medroute-ground",
+    "affected_carrier": "MedRoute Ground",
+    "siteId": "dc-mem",
     "type": "mechanical",
     "severity": "high",
-    "title": "Vehicle Breakdown - High-Value Tech Cargo",
-    "description": "Primary transport vehicle experienced engine failure on I-5 near Bakersfield. High-value server hardware requires immediate transfer to backup vehicle.",
+    "title": "Drivetrain Breakdown & Heat Exposure - Metformin HCl 500 mg film-coated tablets",
+    "description": "Warehouse rebalance shipment PHM-2026-002 carrying Metformin HCl 500 mg film-coated tablets from Memphis Distribution Center to Dallas Distribution Center suffered a transmission failure on I-30 near Texarkana in 100 °F ambient heat. Maintenance records show tractor MRTG-TRUCK-088 was 45 days overdue for preventive service while trailer interior temperatures approached USP 77 °F (25 °C) ambient limits.",
     "location": {
-      "highway": "Interstate 5",
-      "address": "I-5 Mile Marker 145, Bakersfield, CA",
-      "coordinates": { "lat": 35.3733, "lng": -119.0187 }
+      "corridor": "I-30 Midsouth-Texas Warehouse Corridor",
+      "city": "Texarkana",
+      "state": "TX",
+      "coordinates": {
+        "lat": 33.4251,
+        "lng": -94.0477
+      }
     },
     "reported_by": "driver",
-    "reported_at": { "$date": "2025-10-25T16:45:00Z" },
-    "affected_carrier": "TechShip Global",
-    "estimated_delay_hours": 6,
+    "reported_at": {
+      "$date": "2026-07-14T11:40:00Z"
+    },
+    "estimated_delay_hours": 8,
     "mechanical_details": {
-      "issue": "engine_failure",
-      "vehicle_id": "TG-truck-042",
+      "issue": "transmission_failure",
+      "vehicle_id": "MRTG-TRUCK-088",
       "repair_estimate": "major",
       "tow_required": true
     },
-    "status": "investigating",
-    "customer_notified": true,
-    "tags": ["mechanical", "high_value", "highway", "emergency"]
-  },
-  {
-    "incident_id": "INC-2025-004",
-    "shipment_id": "LL-2025-004",
-    "type": "quality",
-    "severity": "medium",
-    "title": "Temperature Deviation - Organic Produce",
-    "description": "Refrigeration unit malfunction detected during Atlanta to Monterrey route. Temperature exceeded acceptable range for organic produce shipment.",
-    "location": {
-      "facility": "Fresh Express Atlanta Hub",
-      "address": "6000 Tara Blvd, Jonesboro, GA 30236",
-      "coordinates": { "lat": 33.5679, "lng": -84.4214 }
-    },
-    "reported_by": "system",
-    "reported_at": { "$date": "2025-10-26T11:20:00Z" },
-    "affected_carrier": "Fresh Express",
     "temperature_log": {
-      "required_range": "2-4°C",
-      "recorded_max": "8°C",
-      "duration_minutes": 145,
-      "equipment_id": "REF-unit-78"
-    },
-    "status": "resolved",
-    "resolution": "Produce quality inspected and approved. Delivered with temperature log documentation.",
-    "customer_notified": true,
-    "tags": ["temperature", "perishable", "equipment", "quality"]
-  },
-  {
-    "incident_id": "INC-2025-005",
-    "shipment_id": "LL-2025-007",
-    "type": "route",
-    "severity": "low",
-    "title": "Construction Detour - Detroit to CDMX",
-    "description": "Major highway construction on I-35 causing significant route changes. Engine parts shipment rerouted through alternative path.",
-    "location": {
-      "highway": "Interstate 35",
-      "address": "I-35 Near Austin, TX",
-      "coordinates": { "lat": 30.2672, "lng": -97.7431 }
-    },
-    "reported_by": "traffic_system",
-    "reported_at": { "$date": "2025-10-26T09:30:00Z" },
-    "affected_carrier": "Motor City Logistics",
-    "estimated_delay_hours": 3,
-    "detour_info": {
-      "original_route": "I-35 South",
-      "alternative_route": "US-183 to US-190",
-      "additional_distance_km": 85,
-      "reason": "bridge_construction"
-    },
-    "status": "resolved",
-    "resolution": "Alternative route completed successfully with minimal delay.",
-    "customer_notified": false,
-    "tags": ["construction", "detour", "highway", "minor"]
-  },
-  {
-    "incident_id": "INC-2025-006",
-    "shipment_id": "LL-2025-009",
-    "type": "documentation",
-    "severity": "medium",
-    "title": "Missing HAZMAT Permits - Chemical Shipment",
-    "description": "Industrial chemicals shipment from Atlanta to CDMX missing required Mexican environmental permits. Shipment held pending documentation.",
-    "location": {
-      "facility": "HazMat Transport Atlanta Terminal",
-      "address": "4500 Jimmy Carter Blvd, Norcross, GA 30093",
-      "coordinates": { "lat": 33.9304, "lng": -84.2132 }
-    },
-    "reported_by": "compliance_officer",
-    "reported_at": { "$date": "2025-10-27T07:45:00Z" },
-    "affected_carrier": "HazMat Transport",
-    "estimated_delay_hours": 24,
-    "compliance_details": {
-      "missing_documents": ["SEMARNAT_permit", "import_license"],
-      "regulation": "Mexican_Environmental_Law",
-      "urgency": "medium",
-      "fine_risk": "high"
+      "required_range": "15–25 °C",
+      "recorded_max": "24.8 °C",
+      "duration_minutes": 70,
+      "equipment_id": "MRTG-VAN-088"
     },
     "status": "open",
     "customer_notified": true,
-    "tags": ["hazmat", "compliance", "documentation", "mexico"]
+    "tags": [
+      "mechanical",
+      "maintenance",
+      "extreme_heat",
+      "delay",
+      "ambient_pharma",
+      "cold_chain"
+    ],
+    "core_version": "core-v1",
+    "core_source": "pinned"
   },
   {
-    "incident_id": "INC-2025-007",
-    "shipment_id": "LL-2025-001",
-    "type": "security",
-    "severity": "low",
-    "title": "GPS Tracking Interruption - Electronics Shipment",
-    "description": "Temporary GPS signal loss on smartphone components shipment from LA to Monterrey. Signal restored after 2-hour gap.",
+    "incident_id": "INC-2026-003",
+    "shipment_id": "PHM-2026-003",
+    "productId": "adalimumab-40mg",
+    "carrierId": "car-skyline-air",
+    "affected_carrier": "Skyline Air Freight",
+    "siteId": "dc-atl",
+    "type": "cold_chain",
+    "severity": "high",
+    "title": "Active Thermal ULD Backlog - Adalimumab 40 mg prefilled syringe",
+    "description": "Shipment PHM-2026-003 carrying Adalimumab 40 mg prefilled syringe from Atlanta Distribution Center to Phoenix Distribution Center is held at Atlanta air cargo terminal awaiting a pre-conditioned 2–8 °C active thermal container amid peak summer heat ULD demand.",
     "location": {
-      "region": "Sonoran Desert",
-      "address": "Highway 8, Yuma County, AZ",
-      "coordinates": { "lat": 32.4587, "lng": -114.6151 }
+      "corridor": "Atlanta Air Cargo Cold Terminal",
+      "city": "Atlanta",
+      "state": "GA",
+      "coordinates": {
+        "lat": 33.6407,
+        "lng": -84.4277
+      }
     },
-    "reported_by": "tracking_system",
-    "reported_at": { "$date": "2025-10-25T22:15:00Z" },
-    "affected_carrier": "Cross-Border Express",
-    "tracking_gap": {
-      "start_time": { "$date": "2025-10-25T20:30:00Z" },
-      "end_time": { "$date": "2025-10-25T22:30:00Z" },
-      "duration_minutes": 120,
-      "cause": "cellular_dead_zone"
+    "reported_by": "carrier",
+    "reported_at": {
+      "$date": "2026-07-14T09:20:00Z"
+    },
+    "estimated_delay_hours": 6,
+    "temperature_log": {
+      "required_range": "2–8 °C",
+      "recorded_max": "5.4 °C",
+      "duration_minutes": 0,
+      "equipment_id": "SKYA-ULD-041"
+    },
+    "status": "open",
+    "customer_notified": true,
+    "tags": [
+      "cold_chain",
+      "thermal_container",
+      "scheduling",
+      "biologics"
+    ],
+    "core_version": "core-v1",
+    "core_source": "pinned"
+  },
+  {
+    "incident_id": "INC-2026-004",
+    "shipment_id": "PHM-2026-004",
+    "productId": "insulin-glargine-100u",
+    "carrierId": "car-coldlink",
+    "affected_carrier": "ColdLink Temperature Controlled",
+    "siteId": "hosp-riverbend",
+    "type": "weather",
+    "severity": "low",
+    "title": "Proactive Summer Storm Reroute - Insulin glargine 100 units/mL pen",
+    "description": "ColdLink Temperature Controlled proactively diverted shipment PHM-2026-004 around severe summer thunderstorm flooding on I-24 toward Riverbend Regional Hospital. Dual-redundant refrigeration maintained 4.1 °C throughout transit.",
+    "location": {
+      "corridor": "I-24 Tennessee Corridor",
+      "city": "Monteagle",
+      "state": "TN",
+      "coordinates": {
+        "lat": 35.2398,
+        "lng": -85.8397
+      }
+    },
+    "reported_by": "dispatch_system",
+    "reported_at": {
+      "$date": "2026-07-14T08:10:00Z"
+    },
+    "estimated_delay_hours": 1,
+    "status": "resolved",
+    "resolution": "Rerouted safely with zero thermal deviation.",
+    "customer_notified": true,
+    "tags": [
+      "weather",
+      "cold_chain",
+      "proactive_reroute"
+    ],
+    "core_version": "core-v1",
+    "core_source": "pinned"
+  },
+  {
+    "incident_id": "INC-2026-005",
+    "shipment_id": "PHM-2026-006",
+    "productId": "oseltamivir-75mg",
+    "carrierId": "car-medroute-ground",
+    "affected_carrier": "MedRoute Ground",
+    "siteId": "dc-clt",
+    "type": "cgdp_compliance",
+    "severity": "medium",
+    "title": "Incomplete Thermal Calibration Log - Oseltamivir 75 mg capsules",
+    "description": "Receiving QA at Charlotte Distribution Center flagged missing pre-trip data logger calibration sign-off on MedRoute Ground trailer hauling Oseltamivir 75 mg capsules. Hold cleared after secondary verification.",
+    "location": {
+      "corridor": "I-85 Carolinas Corridor",
+      "city": "Charlotte",
+      "state": "NC",
+      "coordinates": {
+        "lat": 35.2271,
+        "lng": -80.8431
+      }
+    },
+    "reported_by": "qa_inspector",
+    "reported_at": {
+      "$date": "2026-07-11T14:30:00Z"
+    },
+    "estimated_delay_hours": 3,
+    "status": "resolved",
+    "resolution": "Secondary temperature verification completed; corrective action issued to carrier.",
+    "customer_notified": false,
+    "tags": [
+      "cold_chain",
+      "cgdp_compliance",
+      "documentation"
+    ],
+    "core_version": "core-v1",
+    "core_source": "pinned"
+  },
+  {
+    "incident_id": "INC-2026-006",
+    "shipment_id": "PHM-2026-010",
+    "productId": "adalimumab-40mg",
+    "carrierId": "car-skyline-air",
+    "affected_carrier": "Skyline Air Freight",
+    "siteId": "dc-phx",
+    "type": "cold_chain",
+    "severity": "medium",
+    "title": "Tarmac Thermal Transfer Hold - Phoenix Cargo Apron",
+    "description": "112 °F ambient tarmac temperatures at Phoenix cargo apron triggered a mandatory cold-chain transfer protocol delay for Skyline Air Freight until refrigerated shuttle bay opened.",
+    "location": {
+      "corridor": "Phoenix Sky Harbor Cargo Apron",
+      "city": "Phoenix",
+      "state": "AZ",
+      "coordinates": {
+        "lat": 33.4373,
+        "lng": -112.0078
+      }
+    },
+    "reported_by": "ramp_operations",
+    "reported_at": {
+      "$date": "2026-07-06T17:45:00Z"
+    },
+    "estimated_delay_hours": 4,
+    "temperature_log": {
+      "required_range": "2–8 °C",
+      "recorded_max": "6.8 °C",
+      "duration_minutes": 40,
+      "equipment_id": "SKYA-ULD-019"
     },
     "status": "resolved",
-    "resolution": "GPS signal restored. Shipment location confirmed and on schedule.",
-    "customer_notified": false,
-    "tags": ["tracking", "gps", "electronics", "desert"]
+    "resolution": "Transferred via active refrigerated apron shuttle; remained within 2–8 °C limits.",
+    "customer_notified": true,
+    "tags": [
+      "cold_chain",
+      "extreme_heat",
+      "temperature_excursion",
+      "air_cargo"
+    ],
+    "core_version": "core-v1",
+    "core_source": "pinned"
   },
   {
-    "incident_id": "INC-2025-008",
-    "shipment_id": "LL-2025-010",
+    "incident_id": "INC-2026-007",
+    "shipment_id": "PHM-2026-008",
+    "productId": "amoxicillin-500mg",
+    "carrierId": "car-medroute-ground",
+    "affected_carrier": "MedRoute Ground",
+    "siteId": "dc-mem",
     "type": "capacity",
     "severity": "low",
-    "title": "Warehouse Congestion - Furniture Delivery",
-    "description": "Office furniture shipment delayed due to warehouse capacity constraints at Chicago distribution center. Extra handling time required.",
+    "title": "Cold-Dock Staging Congestion - Memphis Distribution Center",
+    "description": "Elevated summer outbound rebalance and cold-chain volume at Memphis Distribution Center temporarily delayed dock assignment for inbound MedRoute Ground trailers.",
     "location": {
-      "facility": "Leafy Logistics Chicago Distribution Center",
-      "address": "9800 W Higgins Rd, Rosemont, IL 60018",
-      "coordinates": { "lat": 41.9742, "lng": -87.8661 }
+      "corridor": "Memphis Distribution Center",
+      "city": "Memphis",
+      "state": "TN",
+      "coordinates": {
+        "lat": 35.1495,
+        "lng": -90.049
+      }
     },
     "reported_by": "warehouse_manager",
-    "reported_at": { "$date": "2025-10-26T13:00:00Z" },
-    "affected_carrier": "Bulk Freight Solutions",
-    "estimated_delay_hours": 4,
-    "warehouse_status": {
-      "current_utilization": 0.98,
-      "available_dock_doors": 2,
-      "processing_backlog_hours": 6,
-      "staff_shortage": false
+    "reported_at": {
+      "$date": "2026-07-12T10:15:00Z"
     },
+    "estimated_delay_hours": 2,
     "status": "resolved",
-    "resolution": "Extra shift scheduled. Furniture processed and dispatched on revised schedule.",
-    "customer_notified": true,
-    "tags": ["warehouse", "capacity", "furniture", "logistics"]
+    "resolution": "Overflow dock doors opened for ambient replenishment trailers.",
+    "customer_notified": false,
+    "tags": [
+      "capacity",
+      "dock_congestion",
+      "warehouse"
+    ],
+    "core_version": "core-v1",
+    "core_source": "pinned"
+  },
+  {
+    "incident_id": "INC-2026-008",
+    "shipment_id": "PHM-2026-005",
+    "productId": "metformin-500mg",
+    "carrierId": "car-coldlink",
+    "affected_carrier": "ColdLink Temperature Controlled",
+    "siteId": "ph-nashville",
+    "type": "quality",
+    "severity": "low",
+    "title": "Routine cGDP Telemetry Verification - Harborview Pharmacy Nashville",
+    "description": "Routine cGDP receiving audit at Harborview Pharmacy Nashville confirmed unbroken environmental telemetry and intact tamper-evident seals on ColdLink Temperature Controlled delivery.",
+    "location": {
+      "corridor": "Harborview Pharmacy Nashville",
+      "city": "Nashville",
+      "state": "TN",
+      "coordinates": {
+        "lat": 36.1627,
+        "lng": -86.7816
+      }
+    },
+    "reported_by": "qa_inspector",
+    "reported_at": {
+      "$date": "2026-07-12T15:30:00Z"
+    },
+    "estimated_delay_hours": 0,
+    "status": "resolved",
+    "resolution": "Audit passed with zero findings.",
+    "customer_notified": false,
+    "tags": [
+      "cold_chain",
+      "cgdp_compliance",
+      "audit_pass"
+    ],
+    "core_version": "core-v1",
+    "core_source": "pinned"
   }
 ]

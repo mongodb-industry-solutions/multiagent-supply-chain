@@ -1,72 +1,72 @@
 /**
  * Fallback carrier configurations for Transportation Planning
- * Used when agent response doesn't contain structured alternatives
+ * Uses core carrier partnerIds when agent response doesn't contain structured alternatives
  */
 
 export const FALLBACK_CARRIERS = {
-  // Known carriers that agents might mention
-  NORTHERN_FREIGHT: {
+  COLDLINK: {
     id: 1,
-    carrier: "Northern Freight",
-    estimated_cost: 950,
-    estimated_time_hours: 20,
-    reliability_score: 0.78,
-    emissions_kg: 45,
+    partnerId: "car-coldlink",
+    carrier_id: "car-coldlink",
+    carrier: "ColdLink Temperature Controlled",
+    scac: "CLNK",
+    type: "cold_chain_ground",
+    cold_chain_capable: true,
+    estimated_cost: 3480,
+    estimated_time_hours: 18,
+    reliability_score: 9.5,
+    on_time_delivery_rate: 0.97,
+    emissions_kg: 920,
     status: "Available",
     recommendation_type: "Primary",
-    specialties: ["fragile", "regulated"]
+    specialties: ["cold_chain_2_8c", "biologics", "validated_telemetry"],
   },
-  
-  FRESH_EXPRESS: {
+
+  SKYLINE_AIR: {
     id: 2,
-    carrier: "Fresh Express", 
-    estimated_cost: 1020,
-    estimated_time_hours: 18,
-    reliability_score: 0.91,
-    emissions_kg: 38,
+    partnerId: "car-skyline-air",
+    carrier_id: "car-skyline-air",
+    carrier: "Skyline Air Freight",
+    scac: "SKYA",
+    type: "air",
+    cold_chain_capable: true,
+    estimated_cost: 6150,
+    estimated_time_hours: 7,
+    reliability_score: 9.3,
+    on_time_delivery_rate: 0.96,
+    emissions_kg: 1880,
     status: "Available",
     recommendation_type: "Secondary",
-    specialties: ["temperature_controlled", "medical_supplies"]
-  }
+    specialties: ["expedited_air", "active_thermal_uld", "cold_chain_2_8c"],
+  },
 };
 
 export const DEFAULT_ALTERNATIVES = [
-  {
-    id: 1,
-    carrier: "Recommended Carrier A",
-    estimated_cost: 850,
-    estimated_time_hours: 18,
-    reliability_score: 0.88,
-    emissions_kg: 42,
-    status: "Available"
-  },
-  {
-    id: 2,
-    carrier: "Recommended Carrier B",
-    estimated_cost: 920,
-    estimated_time_hours: 16,
-    reliability_score: 0.92,
-    emissions_kg: 38,
-    status: "Available"
-  }
+  FALLBACK_CARRIERS.COLDLINK,
+  FALLBACK_CARRIERS.SKYLINE_AIR,
 ];
 
 /**
- * Parse agent response text for known carrier mentions
+ * Parse agent response text for known core carrier mentions
  * @param {string} agentText - Agent response text
  * @returns {Array} - Array of matching fallback carriers
  */
-export function parseFallbackCarriers(agentText) {
+export function parseFallbackCarriers(agentText = "") {
   const alternatives = [];
-  
-  if (agentText.includes("Northern Freight")) {
-    alternatives.push(FALLBACK_CARRIERS.NORTHERN_FREIGHT);
+
+  if (
+    agentText.includes("ColdLink") ||
+    agentText.includes("car-coldlink")
+  ) {
+    alternatives.push(FALLBACK_CARRIERS.COLDLINK);
   }
-  
-  if (agentText.includes("Fresh Express")) {
-    alternatives.push(FALLBACK_CARRIERS.FRESH_EXPRESS);
+
+  if (
+    agentText.includes("Skyline Air") ||
+    agentText.includes("car-skyline-air")
+  ) {
+    alternatives.push(FALLBACK_CARRIERS.SKYLINE_AIR);
   }
-  
-  // Return default alternatives if no specific carriers found
+
   return alternatives.length > 0 ? alternatives : DEFAULT_ALTERNATIVES;
 }

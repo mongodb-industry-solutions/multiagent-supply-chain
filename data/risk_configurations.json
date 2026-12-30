@@ -1,392 +1,98 @@
 [
   {
     "config_id": "default",
-    "name": "Default Risk Configuration", 
-    "description": "Standard risk weighting for general logistics operations",
+    "name": "Default Pharma Cold-Chain Risk Configuration",
+    "description": "Balanced cGDP risk weighting for national pharmaceutical distribution",
     "active": true,
     "created_by": "system",
-    "created_at": { "$date": "2025-11-01T00:00:00Z" },
-    "last_modified": { "$date": "2025-11-14T00:00:00Z" },
+    "created_at": {
+      "$date": "2026-06-01T00:00:00Z"
+    },
+    "last_modified": {
+      "$date": "2026-07-10T00:00:00Z"
+    },
     "factors": {
-      "route_factors": {
-        "border_crossing": {
-          "weight": 0.30,
-          "enabled": true,
-          "description": "Risk associated with international border crossings"
-        },
-        "distance": {
-          "weight": 0.20,
-          "enabled": true, 
-          "description": "Risk increases with route distance"
-        },
-        "infrastructure_quality": {
-          "weight": 0.25,
-          "enabled": true,
-          "description": "Road quality and infrastructure reliability"
-        },
-        "traffic_density": {
-          "weight": 0.15,
-          "enabled": true,
-          "description": "Urban congestion and traffic patterns"
-        },
-        "alternate_routes": {
-          "weight": 0.10,
-          "enabled": true,
-          "description": "Availability of backup routing options"
-        }
+      "carrier_reliability": {
+        "weight": 0.8,
+        "enabled": true,
+        "description": "Historical on-time delivery, maintenance record, and QA audit score"
       },
-      "carrier_factors": {
-        "reliability_history": {
-          "weight": 0.40,
-          "enabled": true,
-          "description": "Historical performance and incident rates"
-        },
-        "equipment_age": {
-          "weight": 0.20,
-          "enabled": true,
-          "description": "Fleet age and maintenance status"
-        },
-        "specialization": {
-          "weight": 0.15,
-          "enabled": true,
-          "description": "Expertise in specific cargo types"
-        },
-        "capacity_utilization": {
-          "weight": 0.15,
-          "enabled": true,
-          "description": "Current capacity and availability"
-        },
-        "insurance_coverage": {
-          "weight": 0.10,
-          "enabled": true,
-          "description": "Insurance limits and coverage quality"
-        }
+      "route_complexity": {
+        "weight": 0.6,
+        "enabled": true,
+        "description": "Corridor distance, transit duration, and multi-hub handoff complexity"
       },
-      "temporal_factors": {
-        "seasonal_patterns": {
-          "weight": 0.35,
-          "enabled": true,
-          "description": "Weather and seasonal risk variations"
-        },
-        "peak_shipping_times": {
-          "weight": 0.25,
-          "enabled": true,
-          "description": "Holiday and peak season congestion"
-        },
-        "day_of_week": {
-          "weight": 0.15,
-          "enabled": true,
-          "description": "Weekly patterns in delays and issues"
-        },
-        "time_of_day": {
-          "weight": 0.15,
-          "enabled": true,
-          "description": "Rush hour and overnight considerations"
-        },
-        "economic_conditions": {
-          "weight": 0.10,
-          "enabled": false,
-          "description": "Market conditions affecting logistics"
-        }
+      "weather_patterns": {
+        "weight": 0.5,
+        "enabled": true,
+        "description": "Active summer heat domes, severe thunderstorms, and extreme ambient temperatures"
       },
-      "cargo_factors": {
-        "declared_value": {
-          "weight": 0.30,
-          "enabled": true,
-          "description": "High value cargo security requirements"
-        },
-        "hazmat_classification": {
-          "weight": 0.40,
-          "enabled": true,
-          "description": "Hazardous materials handling risks"
-        },
-        "fragility": {
-          "weight": 0.20,
-          "enabled": true,
-          "description": "Damage susceptibility during transport"
-        },
-        "temperature_sensitivity": {
-          "weight": 0.25,
-          "enabled": true,
-          "description": "Cold chain and temperature control needs"
-        },
-        "size_weight": {
-          "weight": 0.15,
-          "enabled": true,
-          "description": "Oversized or overweight cargo challenges"
-        }
+      "cold_chain_excursion": {
+        "weight": 0.75,
+        "enabled": true,
+        "description": "2–8 °C thermal stability, reefer redundancy, USP ambient limits, and cGDP compliance risk"
       }
     },
     "risk_thresholds": {
       "low": 0.25,
-      "medium": 0.50,
+      "medium": 0.5,
       "high": 0.75,
-      "critical": 0.90
+      "critical": 0.9
     },
     "notification_settings": {
-      "auto_alert_threshold": 0.60,
-      "require_approval_threshold": 0.80,
+      "auto_alert_threshold": 0.6,
+      "require_approval_threshold": 0.8,
       "block_shipment_threshold": 0.95
-    }
+    },
+    "core_version": "core-v1",
+    "core_source": "pinned"
   },
   {
-    "config_id": "conservative",
-    "name": "Conservative Risk Configuration",
-    "description": "Higher risk weighting for high-value or critical shipments", 
+    "config_id": "cold_chain_strict",
+    "name": "Strict Biologics Cold-Chain Configuration",
+    "description": "Elevated thermal and carrier reliability weighting for 2–8 °C biologics",
     "active": false,
-    "created_by": "risk_manager",
-    "created_at": { "$date": "2025-11-10T00:00:00Z" },
-    "last_modified": { "$date": "2025-11-12T00:00:00Z" },
+    "created_by": "qa_director",
+    "created_at": {
+      "$date": "2026-06-10T00:00:00Z"
+    },
+    "last_modified": {
+      "$date": "2026-07-10T00:00:00Z"
+    },
     "factors": {
-      "route_factors": {
-        "border_crossing": {
-          "weight": 0.40,
-          "enabled": true,
-          "description": "Elevated border risk weighting"
-        },
-        "distance": {
-          "weight": 0.25,
-          "enabled": true,
-          "description": "Higher distance risk factor"
-        },
-        "infrastructure_quality": {
-          "weight": 0.35,
-          "enabled": true,
-          "description": "Increased infrastructure concerns"
-        },
-        "traffic_density": {
-          "weight": 0.20,
-          "enabled": true,
-          "description": "Higher traffic risk weighting"
-        },
-        "alternate_routes": {
-          "weight": 0.15,
-          "enabled": true,
-          "description": "Emphasis on backup options"
-        }
+      "carrier_reliability": {
+        "weight": 0.9,
+        "enabled": true,
+        "description": "Strict requirement for validated cGDP track record"
       },
-      "carrier_factors": {
-        "reliability_history": {
-          "weight": 0.50,
-          "enabled": true,
-          "description": "Strong emphasis on track record"
-        },
-        "equipment_age": {
-          "weight": 0.30,
-          "enabled": true,
-          "description": "Higher equipment standards"
-        },
-        "specialization": {
-          "weight": 0.25,
-          "enabled": true,
-          "description": "Require specialized experience"
-        },
-        "capacity_utilization": {
-          "weight": 0.10,
-          "enabled": true,
-          "description": "Prefer lower utilization carriers"
-        },
-        "insurance_coverage": {
-          "weight": 0.20,
-          "enabled": true,
-          "description": "Higher insurance requirements"
-        }
+      "route_complexity": {
+        "weight": 0.65,
+        "enabled": true,
+        "description": "Minimize handoffs and transit exposure hours"
       },
-      "temporal_factors": {
-        "seasonal_patterns": {
-          "weight": 0.45,
-          "enabled": true,
-          "description": "Elevated seasonal risk awareness"
-        },
-        "peak_shipping_times": {
-          "weight": 0.35,
-          "enabled": true,
-          "description": "Avoid peak periods when possible"
-        },
-        "day_of_week": {
-          "weight": 0.20,
-          "enabled": true,
-          "description": "Optimize for safer travel days"
-        },
-        "time_of_day": {
-          "weight": 0.20,
-          "enabled": true,
-          "description": "Prefer optimal departure times"
-        },
-        "economic_conditions": {
-          "weight": 0.15,
-          "enabled": true,
-          "description": "Monitor economic risk factors"
-        }
+      "weather_patterns": {
+        "weight": 0.7,
+        "enabled": true,
+        "description": "High sensitivity to extreme heat domes and severe storm corridors"
       },
-      "cargo_factors": {
-        "declared_value": {
-          "weight": 0.45,
-          "enabled": true,
-          "description": "Maximum value protection"
-        },
-        "hazmat_classification": {
-          "weight": 0.50,
-          "enabled": true,
-          "description": "Strict hazmat protocols"
-        },
-        "fragility": {
-          "weight": 0.35,
-          "enabled": true,
-          "description": "Enhanced fragile cargo protection"
-        },
-        "temperature_sensitivity": {
-          "weight": 0.40,
-          "enabled": true,
-          "description": "Strict temperature controls"
-        },
-        "size_weight": {
-          "weight": 0.25,
-          "enabled": true,
-          "description": "Careful handling of special cargo"
-        }
+      "cold_chain_excursion": {
+        "weight": 0.95,
+        "enabled": true,
+        "description": "Zero tolerance for 2–8 °C excursions on insulin and monoclonal antibodies"
       }
     },
     "risk_thresholds": {
       "low": 0.15,
       "medium": 0.35,
-      "high": 0.60,
-      "critical": 0.80
+      "high": 0.6,
+      "critical": 0.8
     },
     "notification_settings": {
-      "auto_alert_threshold": 0.40,
+      "auto_alert_threshold": 0.4,
       "require_approval_threshold": 0.65,
       "block_shipment_threshold": 0.85
-    }
-  },
-  {
-    "config_id": "aggressive",
-    "name": "Aggressive Risk Configuration",
-    "description": "Lower risk weighting for cost-optimized operations",
-    "active": false,
-    "created_by": "operations_manager", 
-    "created_at": { "$date": "2025-11-08T00:00:00Z" },
-    "last_modified": { "$date": "2025-11-08T00:00:00Z" },
-    "factors": {
-      "route_factors": {
-        "border_crossing": {
-          "weight": 0.20,
-          "enabled": true,
-          "description": "Reduced border risk concern"
-        },
-        "distance": {
-          "weight": 0.15,
-          "enabled": true,
-          "description": "Lower distance penalty"
-        },
-        "infrastructure_quality": {
-          "weight": 0.15,
-          "enabled": true,
-          "description": "Accept moderate infrastructure risk"
-        },
-        "traffic_density": {
-          "weight": 0.10,
-          "enabled": true,
-          "description": "Tolerate higher traffic"
-        },
-        "alternate_routes": {
-          "weight": 0.05,
-          "enabled": false,
-          "description": "Less emphasis on backups"
-        }
-      },
-      "carrier_factors": {
-        "reliability_history": {
-          "weight": 0.30,
-          "enabled": true,
-          "description": "Moderate reliability requirements"
-        },
-        "equipment_age": {
-          "weight": 0.10,
-          "enabled": true,
-          "description": "Accept older equipment"
-        },
-        "specialization": {
-          "weight": 0.10,
-          "enabled": true,
-          "description": "General capability sufficient"
-        },
-        "capacity_utilization": {
-          "weight": 0.20,
-          "enabled": true,
-          "description": "Prefer high utilization carriers"
-        },
-        "insurance_coverage": {
-          "weight": 0.05,
-          "enabled": true,
-          "description": "Basic insurance acceptable"
-        }
-      },
-      "temporal_factors": {
-        "seasonal_patterns": {
-          "weight": 0.20,
-          "enabled": true,
-          "description": "Reduced seasonal concerns"
-        },
-        "peak_shipping_times": {
-          "weight": 0.15,
-          "enabled": true,
-          "description": "Ship during peak if needed"
-        },
-        "day_of_week": {
-          "weight": 0.05,
-          "enabled": false,
-          "description": "Day of week not critical"
-        },
-        "time_of_day": {
-          "weight": 0.05,
-          "enabled": false,
-          "description": "Departure time flexible"
-        },
-        "economic_conditions": {
-          "weight": 0.05,
-          "enabled": false,
-          "description": "Economic factors ignored"
-        }
-      },
-      "cargo_factors": {
-        "declared_value": {
-          "weight": 0.20,
-          "enabled": true,
-          "description": "Value-based risk acceptable"
-        },
-        "hazmat_classification": {
-          "weight": 0.35,
-          "enabled": true,
-          "description": "Meet minimum hazmat requirements"
-        },
-        "fragility": {
-          "weight": 0.15,
-          "enabled": true,
-          "description": "Standard fragile handling"
-        },
-        "temperature_sensitivity": {
-          "weight": 0.20,
-          "enabled": true,
-          "description": "Basic temperature control"
-        },
-        "size_weight": {
-          "weight": 0.10,
-          "enabled": true,
-          "description": "Standard size/weight handling"
-        }
-      }
     },
-    "risk_thresholds": {
-      "low": 0.40,
-      "medium": 0.65,
-      "high": 0.85,
-      "critical": 0.95
-    },
-    "notification_settings": {
-      "auto_alert_threshold": 0.80,
-      "require_approval_threshold": 0.90,
-      "block_shipment_threshold": 0.98
-    }
+    "core_version": "core-v1",
+    "core_source": "pinned"
   }
 ]

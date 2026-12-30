@@ -1,66 +1,72 @@
-import { callAgent } from "@/agents/callAgent";
 import getMongoClientPromise from "@/integrations/mongodb/client";
+import { getAgentMemoryConfig, getDemoDbName } from "@/lib/db/config";
 
 export async function POST(request) {
   try {
     const { shipmentData } = await request.json();
-    
+
     if (!shipmentData || !shipmentData.shipment_id) {
-      return Response.json({ error: "Shipment data with shipment_id is required" }, { status: 400 });
+      return Response.json(
+        { error: "Shipment data with shipment_id is required" },
+        { status: 400 }
+      );
     }
 
-    console.log('Received RCA data:', JSON.stringify(shipmentData, null, 2));
-    
+    console.log("Received RCA data:", JSON.stringify(shipmentData, null, 2));
+
     // Fetch complete shipment details from MongoDB
     const client = await getMongoClientPromise();
-    const dbName = process.env.DATABASE_NAME;
-    if (!dbName) {
-      throw new Error("DATABASE_NAME environment variable is required but not set");
-    }
-    
-    const db = client.db(dbName);
+    const db = client.db(getDemoDbName());
     const shipmentsCollection = db.collection("shipments");
-    
-    const fullShipment = await shipmentsCollection.findOne({ 
-      shipment_id: shipmentData.shipment_id 
+
+    const fullShipment = await shipmentsCollection.findOne({
+      shipment_id: shipmentData.shipment_id,
     });
-    
+
     if (!fullShipment) {
-      return Response.json({ 
-        error: `Shipment ${shipmentData.shipment_id} not found in database` 
-      }, { status: 404 });
+      return Response.json(
+        {
+          error: `Shipment ${shipmentData.shipment_id} not found in database`,
+        },
+        { status: 404 }
+      );
     }
-    
-    console.log('Found full shipment:', JSON.stringify(fullShipment, null, 2));
-    
+
+    console.log("Found full shipment:", JSON.stringify(fullShipment, null, 2));
+
+    const originCoords = fullShipment.origin?.location?.coordinates;
+    const destCoords = fullShipment.destination?.location?.coordinates;
+
     // Create detailed message for the Transportation Planning Agent
-    const message = `Find alternative routes for delayed shipment:
+    const message = `Find alternative routes for delayed pharmaceutical shipment:
 
 Shipment ID: ${fullShipment.shipment_id}
 Priority: ${fullShipment.priority}
-Origin: ${fullShipment.origin?.city}, ${fullShipment.origin?.state}, ${fullShipment.origin?.country}
-Destination: ${fullShipment.destination?.city}, ${fullShipment.destination?.state}, ${fullShipment.destination?.country}
-Failed Carrier: ${fullShipment.carrier}
-Delay Reason: ${shipmentData.root_cause || fullShipment.delay_reason || 'Unknown'}
-Product Category: ${fullShipment.product?.category}
-Product Name: ${fullShipment.product?.name}
+Origin: ${fullShipment.origin?.name} (${fullShipment.origin?.siteId}) - ${fullShipment.origin?.city}, ${fullShipment.origin?.state}, ${fullShipment.origin?.country} | coordinates: ${JSON.stringify(originCoords)}
+Destination: ${fullShipment.destination?.name} (${fullShipment.destination?.siteId}) - ${fullShipment.destination?.city}, ${fullShipment.destination?.state}, ${fullShipment.destination?.country} | coordinates: ${JSON.stringify(destCoords)}
+Failed Carrier: ${fullShipment.carrier} (${fullShipment.carrierId})
+Delay Reason: ${shipmentData.root_cause || fullShipment.delay_reason || "Unknown"}
+Product: ${fullShipment.product?.name} (${fullShipment.productId})
+Storage Requirement: ${fullShipment.product?.storage} (${fullShipment.product?.temperature_range || "standard"})
 Weight: ${fullShipment.product?.weight_kg} kg
 Value: $${fullShipment.product?.value_usd}
-Special Handling: ${fullShipment.special_handling ? fullShipment.special_handling.join(', ') : 'None'}
+Special Handling: ${fullShipment.special_handling ? fullShipment.special_handling.join(", ") : "None"}
 
 Root Cause Analysis: ${shipmentData.root_cause}
 Delay Impact: ${shipmentData.delay_impact}
 
-Please use your geospatial tools to find suitable alternative carriers near the origin and destination locations, and provide cost-benefit analysis with reliability recommendations.`;
+Please validate origin and destination service coverage via geospatial queries, exclude the failed carrier (${fullShipment.carrierId}), and call format_alternatives with the recommended core carrierIds and origin/destination coordinates.`;
 
-    // Call Transportation Planning Agent with full state access
+    // Call Transportation Planning Agent with its dedicated memory database config
     const threadId = `transportation-${shipmentData.shipment_id}-${Date.now()}`;
-    
-    // Import and create the graph to get full state
-    const { createAgentGraph } = await import("@/agents/transportation/graph.js");
+
+    const { createAgentGraph } = await import(
+      "@/agents/transportation/graph.js"
+    );
     const { HumanMessage } = await import("@langchain/core/messages");
-    
-    const agentGraph = createAgentGraph(client, dbName);
+
+    const memoryConfig = getAgentMemoryConfig("transportation-planning");
+    const agentGraph = createAgentGraph(client, memoryConfig);
     
     // Invoke the agent and get full state
     const finalState = await agentGraph.invoke({

@@ -1,0 +1,6 @@
+{
+  "core_version": "core-v1",
+  "source_repo": "mongodb-industry-solutions/supply-chain-core",
+  "entities": ["product", "site", "partner"],
+  "notes": "Pinned read-only fallback snapshot of supply-chain-core v1 master data. Lots are intentionally excluded."
+}

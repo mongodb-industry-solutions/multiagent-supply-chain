@@ -1,280 +1,782 @@
 [
   {
-    "shipment_id": "LL-2025-001",
-    "status": "in_transit",
-    "priority": "express",
-    "origin": {
-      "city": "Los Angeles",
-      "state": "CA",
-      "country": "US",
-      "hub_code": "LAX"
-    },
-    "destination": {
-      "city": "Monterrey",
-      "state": "Nuevo León",
-      "country": "MX",
-      "hub_code": "MTY"
-    },
-    "product": {
-      "sku": "ELEC-001",
-      "name": "Smartphone Components",
-      "category": "Electronics",
-      "weight_kg": 2.5,
-      "value_usd": 1200
-    },
-    "carrier": "Cross-Border Express",
-    "estimated_delivery": { "$date": "2025-10-29T14:00:00Z" },
-    "created_at": { "$date": "2025-10-25T09:30:00Z" }
-  },
-  {
-    "shipment_id": "LL-2025-002",
+    "shipment_id": "PHM-2026-001",
     "status": "delayed",
-    "priority": "standard",
+    "priority": "critical",
+    "productId": "insulin-glargine-100u",
+    "product": {
+      "productId": "insulin-glargine-100u",
+      "gtin": "00399999012409",
+      "ndc": "99999012901",
+      "name": "Insulin glargine 100 units/mL pen",
+      "genericName": "insulin glargine",
+      "dosageForm": "injection",
+      "storage": "coldChain",
+      "category": "Cold-Chain Biologics",
+      "temperature_range": "2–8 °C",
+      "manufacturerPartnerId": "mfr-cresthaven",
+      "weight_kg": 68.5,
+      "value_usd": 148000
+    },
+    "carrierId": "car-medroute-ground",
+    "carrier": "MedRoute Ground",
+    "carrierScac": "MRTG",
     "origin": {
-      "city": "Chicago",
-      "state": "IL",
+      "siteId": "dc-mem",
+      "code": "MEM",
+      "name": "Memphis Distribution Center",
+      "type": "DC",
+      "city": "Memphis",
+      "state": "TN",
       "country": "US",
-      "hub_code": "ORD"
+      "hub_code": "MEM",
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          -90.049,
+          35.1495
+        ]
+      }
     },
     "destination": {
-      "city": "Toronto",
-      "state": "ON",
-      "country": "CA",
-      "hub_code": "YYZ"
-    },
-    "product": {
-      "sku": "AUTO-045",
-      "name": "Automotive Parts",
-      "category": "Manufacturing",
-      "weight_kg": 15.8,
-      "value_usd": 850
-    },
-    "carrier": "TransMexico Freight",
-    "estimated_delivery": { "$date": "2025-10-28T16:00:00Z" },
-    "delay_reason": "Documentation issues at border",
-    "created_at": { "$date": "2025-10-24T11:15:00Z" }
-  },
-  {
-    "shipment_id": "LL-2025-003",
-    "status": "pending",
-    "priority": "economy",
-    "origin": {
-      "city": "CDMX",
-      "state": "Ciudad de México",
-      "country": "MX",
-      "hub_code": "MEX"
-    },
-    "destination": {
-      "city": "Detroit",
-      "state": "MI",
+      "siteId": "ph-denver",
+      "code": "PH02",
+      "name": "Summit Health Pharmacy Denver",
+      "type": "pharmacy",
+      "city": "Denver",
+      "state": "CO",
       "country": "US",
-      "hub_code": "DTW"
+      "hub_code": "PH02",
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          -104.9903,
+          39.7392
+        ]
+      }
     },
-    "product": {
-      "sku": "TEXT-019",
-      "name": "Textile Materials",
-      "category": "Apparel",
-      "weight_kg": 8.2,
-      "value_usd": 320
+    "estimated_delivery": {
+      "$date": "2026-07-16T14:00:00Z"
     },
-    "carrier": "NAFTA Logistics",
-    "estimated_delivery": { "$date": "2025-11-02T10:00:00Z" },
-    "created_at": { "$date": "2025-10-27T08:45:00Z" }
+    "created_at": {
+      "$date": "2026-07-13T21:30:00Z"
+    },
+    "special_handling": [
+      "cold_chain_2_8c",
+      "continuous_telemetry",
+      "cGDP_regulated"
+    ],
+    "core_version": "core-v1",
+    "core_source": "pinned",
+    "delay_hours": 10,
+    "delay_reason": "Refrigeration compressor fault on 2–8 °C trailer in 102 °F Plains heat; thermal hold window approaching"
   },
   {
-    "shipment_id": "LL-2025-004",
-    "status": "in_transit",
+    "shipment_id": "PHM-2026-002",
+    "status": "delayed",
     "priority": "express",
+    "productId": "metformin-500mg",
+    "product": {
+      "productId": "metformin-500mg",
+      "gtin": "00399999012379",
+      "ndc": "99999012601",
+      "name": "Metformin HCl 500 mg film-coated tablets",
+      "genericName": "metformin hydrochloride",
+      "dosageForm": "tablet",
+      "storage": "ambient",
+      "category": "Pharmaceutical Oral Solids",
+      "temperature_range": "15–25 °C",
+      "manufacturerPartnerId": "mfr-brightwater",
+      "weight_kg": 420,
+      "value_usd": 64500
+    },
+    "carrierId": "car-medroute-ground",
+    "carrier": "MedRoute Ground",
+    "carrierScac": "MRTG",
     "origin": {
+      "siteId": "dc-mem",
+      "code": "MEM",
+      "name": "Memphis Distribution Center",
+      "type": "DC",
+      "city": "Memphis",
+      "state": "TN",
+      "country": "US",
+      "hub_code": "MEM",
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          -90.049,
+          35.1495
+        ]
+      }
+    },
+    "destination": {
+      "siteId": "dc-dal",
+      "code": "DAL",
+      "name": "Dallas Distribution Center",
+      "type": "DC",
+      "city": "Dallas",
+      "state": "TX",
+      "country": "US",
+      "hub_code": "DAL",
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          -96.797,
+          32.7767
+        ]
+      }
+    },
+    "estimated_delivery": {
+      "$date": "2026-07-15T17:00:00Z"
+    },
+    "created_at": {
+      "$date": "2026-07-13T22:00:00Z"
+    },
+    "special_handling": [
+      "ambient_15_25c",
+      "cGDP_regulated",
+      "dc_rebalance"
+    ],
+    "core_version": "core-v1",
+    "core_source": "pinned",
+    "delay_hours": 8,
+    "delay_reason": "Primary tractor drivetrain failure on I-30 warehouse rebalance corridor in 100 °F summer heat; USP ambient threshold at risk"
+  },
+  {
+    "shipment_id": "PHM-2026-003",
+    "status": "delayed",
+    "priority": "critical",
+    "productId": "adalimumab-40mg",
+    "product": {
+      "productId": "adalimumab-40mg",
+      "gtin": "00399999012416",
+      "ndc": "99999013001",
+      "name": "Adalimumab 40 mg prefilled syringe",
+      "genericName": "adalimumab",
+      "dosageForm": "injection",
+      "storage": "coldChain",
+      "category": "Cold-Chain Biologics",
+      "temperature_range": "2–8 °C",
+      "manufacturerPartnerId": "mfr-cresthaven",
+      "weight_kg": 52,
+      "value_usd": 312000
+    },
+    "carrierId": "car-skyline-air",
+    "carrier": "Skyline Air Freight",
+    "carrierScac": "SKYA",
+    "origin": {
+      "siteId": "dc-atl",
+      "code": "ATL",
+      "name": "Atlanta Distribution Center",
+      "type": "DC",
       "city": "Atlanta",
       "state": "GA",
       "country": "US",
-      "hub_code": "ATL"
+      "hub_code": "ATL",
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          -84.388,
+          33.749
+        ]
+      }
     },
     "destination": {
-      "city": "Monterrey",
-      "state": "Nuevo León",
-      "country": "MX",
-      "hub_code": "MTY"
-    },
-    "product": {
-      "sku": "FOOD-007",
-      "name": "Organic Produce",
-      "category": "Food & Beverage",
-      "weight_kg": 45.0,
-      "value_usd": 680
-    },
-    "carrier": "Fresh Express",
-    "estimated_delivery": { "$date": "2025-10-28T18:00:00Z" },
-    "special_handling": ["temperature_controlled", "perishable"],
-    "created_at": { "$date": "2025-10-26T06:00:00Z" }
-  },
-  {
-    "shipment_id": "LL-2025-005",
-    "status": "delayed",
-    "priority": "standard",
-    "origin": {
-      "city": "Toronto",
-      "state": "ON",
-      "country": "CA",
-      "hub_code": "YYZ"
-    },
-    "destination": {
-      "city": "Los Angeles",
-      "state": "CA",
+      "siteId": "dc-phx",
+      "code": "PHX",
+      "name": "Phoenix Distribution Center",
+      "type": "DC",
+      "city": "Phoenix",
+      "state": "AZ",
       "country": "US",
-      "hub_code": "LAX"
+      "hub_code": "PHX",
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          -112.074,
+          33.4484
+        ]
+      }
     },
-    "product": {
-      "sku": "PHARM-012",
-      "name": "Medical Supplies",
-      "category": "Healthcare",
-      "weight_kg": 3.7,
-      "value_usd": 2400
+    "estimated_delivery": {
+      "$date": "2026-07-15T15:00:00Z"
     },
-    "carrier": "North Star Logistics",
-    "estimated_delivery": { "$date": "2025-10-29T12:00:00Z" },
-    "delay_reason": "Vehicle mechanical failure",
-    "special_handling": ["fragile", "regulated"],
-    "created_at": { "$date": "2025-10-25T14:20:00Z" }
+    "created_at": {
+      "$date": "2026-07-13T20:15:00Z"
+    },
+    "special_handling": [
+      "cold_chain_2_8c",
+      "biologics_high_value",
+      "continuous_telemetry"
+    ],
+    "core_version": "core-v1",
+    "core_source": "pinned",
+    "delay_hours": 6,
+    "delay_reason": "Active thermal ULD container allocation backlog at Atlanta air cargo ramp during peak summer heat"
   },
   {
-    "shipment_id": "LL-2025-006",
+    "shipment_id": "PHM-2026-004",
+    "status": "in_transit",
+    "priority": "critical",
+    "productId": "insulin-glargine-100u",
+    "product": {
+      "productId": "insulin-glargine-100u",
+      "gtin": "00399999012409",
+      "ndc": "99999012901",
+      "name": "Insulin glargine 100 units/mL pen",
+      "genericName": "insulin glargine",
+      "dosageForm": "injection",
+      "storage": "coldChain",
+      "category": "Cold-Chain Biologics",
+      "temperature_range": "2–8 °C",
+      "manufacturerPartnerId": "mfr-cresthaven",
+      "weight_kg": 34,
+      "value_usd": 74000
+    },
+    "carrierId": "car-coldlink",
+    "carrier": "ColdLink Temperature Controlled",
+    "carrierScac": "CLNK",
+    "origin": {
+      "siteId": "dc-mem",
+      "code": "MEM",
+      "name": "Memphis Distribution Center",
+      "type": "DC",
+      "city": "Memphis",
+      "state": "TN",
+      "country": "US",
+      "hub_code": "MEM",
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          -90.049,
+          35.1495
+        ]
+      }
+    },
+    "destination": {
+      "siteId": "hosp-riverbend",
+      "code": "HSP1",
+      "name": "Riverbend Regional Hospital",
+      "type": "hospital",
+      "city": "Chattanooga",
+      "state": "TN",
+      "country": "US",
+      "hub_code": "HSP1",
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          -85.3097,
+          35.0456
+        ]
+      }
+    },
+    "estimated_delivery": {
+      "$date": "2026-07-15T09:00:00Z"
+    },
+    "created_at": {
+      "$date": "2026-07-13T21:45:00Z"
+    },
+    "special_handling": [
+      "cold_chain_2_8c",
+      "hospital_priority",
+      "continuous_telemetry"
+    ],
+    "core_version": "core-v1",
+    "core_source": "pinned"
+  },
+  {
+    "shipment_id": "PHM-2026-005",
     "status": "delivered",
     "priority": "express",
+    "productId": "metformin-500mg",
+    "product": {
+      "productId": "metformin-500mg",
+      "gtin": "00399999012379",
+      "ndc": "99999012601",
+      "name": "Metformin HCl 500 mg film-coated tablets",
+      "genericName": "metformin hydrochloride",
+      "dosageForm": "tablet",
+      "storage": "ambient",
+      "category": "Pharmaceutical Oral Solids",
+      "temperature_range": "15–25 °C",
+      "manufacturerPartnerId": "mfr-brightwater",
+      "weight_kg": 115,
+      "value_usd": 19200
+    },
+    "carrierId": "car-coldlink",
+    "carrier": "ColdLink Temperature Controlled",
+    "carrierScac": "CLNK",
     "origin": {
-      "city": "Monterrey",
-      "state": "Nuevo León",
-      "country": "MX",
-      "hub_code": "MTY"
+      "siteId": "dc-mem",
+      "code": "MEM",
+      "name": "Memphis Distribution Center",
+      "type": "DC",
+      "city": "Memphis",
+      "state": "TN",
+      "country": "US",
+      "hub_code": "MEM",
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          -90.049,
+          35.1495
+        ]
+      }
     },
     "destination": {
-      "city": "Chicago",
-      "state": "IL",
+      "siteId": "ph-nashville",
+      "code": "PH01",
+      "name": "Harborview Pharmacy Nashville",
+      "type": "pharmacy",
+      "city": "Nashville",
+      "state": "TN",
       "country": "US",
-      "hub_code": "ORD"
+      "hub_code": "PH01",
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          -86.7816,
+          36.1627
+        ]
+      }
     },
-    "product": {
-      "sku": "MANU-088",
-      "name": "Industrial Equipment",
-      "category": "Manufacturing",
-      "weight_kg": 120.5,
-      "value_usd": 5600
+    "estimated_delivery": {
+      "$date": "2026-07-12T16:00:00Z"
     },
-    "carrier": "Heavy Haul Express",
-    "estimated_delivery": { "$date": "2025-10-26T15:00:00Z" },
-    "actual_delivery": { "$date": "2025-10-26T13:45:00Z" },
-    "created_at": { "$date": "2025-10-23T10:00:00Z" }
+    "created_at": {
+      "$date": "2026-07-11T09:00:00Z"
+    },
+    "special_handling": [
+      "ambient_15_25c",
+      "cGDP_regulated"
+    ],
+    "core_version": "core-v1",
+    "core_source": "pinned",
+    "actual_delivery": {
+      "$date": "2026-07-12T15:10:00Z"
+    }
   },
   {
-    "shipment_id": "LL-2025-007",
+    "shipment_id": "PHM-2026-006",
     "status": "in_transit",
     "priority": "standard",
+    "productId": "oseltamivir-75mg",
+    "product": {
+      "productId": "oseltamivir-75mg",
+      "gtin": "00399999012348",
+      "ndc": "99999012301",
+      "name": "Oseltamivir 75 mg capsules",
+      "genericName": "oseltamivir",
+      "dosageForm": "capsule",
+      "storage": "ambient",
+      "category": "Pharmaceutical Oral Solids",
+      "temperature_range": "15–25 °C",
+      "manufacturerPartnerId": "mfr-aldermoor",
+      "weight_kg": 210,
+      "value_usd": 92000
+    },
+    "carrierId": "car-medroute-ground",
+    "carrier": "MedRoute Ground",
+    "carrierScac": "MRTG",
     "origin": {
-      "city": "Detroit",
-      "state": "MI",
+      "siteId": "plant-01",
+      "code": "PLT1",
+      "name": "Aldermoor Durham Plant",
+      "type": "plant",
+      "city": "Durham",
+      "state": "NC",
       "country": "US",
-      "hub_code": "DTW"
+      "hub_code": "PLT1",
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          -78.8986,
+          35.994
+        ]
+      }
     },
     "destination": {
-      "city": "CDMX",
-      "state": "Ciudad de México",
-      "country": "MX",
-      "hub_code": "MEX"
+      "siteId": "dc-clt",
+      "code": "CLT",
+      "name": "Charlotte Distribution Center",
+      "type": "DC",
+      "city": "Charlotte",
+      "state": "NC",
+      "country": "US",
+      "hub_code": "CLT",
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          -80.8431,
+          35.2271
+        ]
+      }
     },
-    "product": {
-      "sku": "AUTO-156",
-      "name": "Car Engine Parts",
-      "category": "Automotive",
-      "weight_kg": 87.3,
-      "value_usd": 3200
+    "estimated_delivery": {
+      "$date": "2026-07-15T12:00:00Z"
     },
-    "carrier": "Motor City Logistics",
-    "estimated_delivery": { "$date": "2025-10-30T09:00:00Z" },
-    "created_at": { "$date": "2025-10-26T16:30:00Z" }
+    "created_at": {
+      "$date": "2026-07-13T07:30:00Z"
+    },
+    "special_handling": [
+      "ambient_15_25c",
+      "pre_season_buffer"
+    ],
+    "core_version": "core-v1",
+    "core_source": "pinned"
   },
   {
-    "shipment_id": "LL-2025-008",
-    "status": "delayed",
+    "shipment_id": "PHM-2026-007",
+    "status": "delivered",
     "priority": "express",
+    "productId": "adalimumab-40mg",
+    "product": {
+      "productId": "adalimumab-40mg",
+      "gtin": "00399999012416",
+      "ndc": "99999013001",
+      "name": "Adalimumab 40 mg prefilled syringe",
+      "genericName": "adalimumab",
+      "dosageForm": "injection",
+      "storage": "coldChain",
+      "category": "Cold-Chain Biologics",
+      "temperature_range": "2–8 °C",
+      "manufacturerPartnerId": "mfr-cresthaven",
+      "weight_kg": 41.5,
+      "value_usd": 245000
+    },
+    "carrierId": "car-skyline-air",
+    "carrier": "Skyline Air Freight",
+    "carrierScac": "SKYA",
     "origin": {
-      "city": "Los Angeles",
-      "state": "CA",
+      "siteId": "dc-clt",
+      "code": "CLT",
+      "name": "Charlotte Distribution Center",
+      "type": "DC",
+      "city": "Charlotte",
+      "state": "NC",
       "country": "US",
-      "hub_code": "LAX"
+      "hub_code": "CLT",
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          -80.8431,
+          35.2271
+        ]
+      }
     },
     "destination": {
-      "city": "Toronto",
-      "state": "ON",
-      "country": "CA",
-      "hub_code": "YYZ"
+      "siteId": "ph-denver",
+      "code": "PH02",
+      "name": "Summit Health Pharmacy Denver",
+      "type": "pharmacy",
+      "city": "Denver",
+      "state": "CO",
+      "country": "US",
+      "hub_code": "PH02",
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          -104.9903,
+          39.7392
+        ]
+      }
     },
-    "product": {
-      "sku": "TECH-033",
-      "name": "Server Hardware",
-      "category": "Technology",
-      "weight_kg": 28.6,
-      "value_usd": 8900
+    "estimated_delivery": {
+      "$date": "2026-07-11T18:00:00Z"
     },
-    "carrier": "Pacific Shipping Lines",
-    "estimated_delivery": { "$date": "2025-10-29T11:00:00Z" },
-    "delay_reason": "Port scheduling conflicts",
-    "special_handling": ["fragile", "high_value"],
-    "created_at": { "$date": "2025-10-25T12:00:00Z" }
+    "created_at": {
+      "$date": "2026-07-10T10:00:00Z"
+    },
+    "special_handling": [
+      "cold_chain_2_8c",
+      "biologics_high_value",
+      "continuous_telemetry"
+    ],
+    "core_version": "core-v1",
+    "core_source": "pinned",
+    "actual_delivery": {
+      "$date": "2026-07-11T17:20:00Z"
+    }
   },
   {
-    "shipment_id": "LL-2025-009",
+    "shipment_id": "PHM-2026-008",
     "status": "pending",
     "priority": "standard",
+    "productId": "amoxicillin-500mg",
+    "product": {
+      "productId": "amoxicillin-500mg",
+      "gtin": "00399999012355",
+      "ndc": "99999012401",
+      "name": "Amoxicillin 500 mg capsules",
+      "genericName": "amoxicillin",
+      "dosageForm": "capsule",
+      "storage": "ambient",
+      "category": "Pharmaceutical Oral Solids",
+      "temperature_range": "15–25 °C",
+      "manufacturerPartnerId": "mfr-brightwater",
+      "weight_kg": 310,
+      "value_usd": 41000
+    },
+    "carrierId": "car-medroute-ground",
+    "carrier": "MedRoute Ground",
+    "carrierScac": "MRTG",
     "origin": {
+      "siteId": "plant-02",
+      "code": "PLT2",
+      "name": "Brightwater Indianapolis Plant",
+      "type": "plant",
+      "city": "Indianapolis",
+      "state": "IN",
+      "country": "US",
+      "hub_code": "PLT2",
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          -86.1581,
+          39.7684
+        ]
+      }
+    },
+    "destination": {
+      "siteId": "dc-mem",
+      "code": "MEM",
+      "name": "Memphis Distribution Center",
+      "type": "DC",
+      "city": "Memphis",
+      "state": "TN",
+      "country": "US",
+      "hub_code": "MEM",
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          -90.049,
+          35.1495
+        ]
+      }
+    },
+    "estimated_delivery": {
+      "$date": "2026-07-17T15:00:00Z"
+    },
+    "created_at": {
+      "$date": "2026-07-14T06:00:00Z"
+    },
+    "special_handling": [
+      "ambient_15_25c"
+    ],
+    "core_version": "core-v1",
+    "core_source": "pinned"
+  },
+  {
+    "shipment_id": "PHM-2026-009",
+    "status": "in_transit",
+    "priority": "standard",
+    "productId": "baloxavir-40mg",
+    "product": {
+      "productId": "baloxavir-40mg",
+      "gtin": "00399999012362",
+      "ndc": "99999012501",
+      "name": "Baloxavir marboxil 40 mg tablets",
+      "genericName": "baloxavir marboxil",
+      "dosageForm": "tablet",
+      "storage": "ambient",
+      "category": "Pharmaceutical Oral Solids",
+      "temperature_range": "15–25 °C",
+      "manufacturerPartnerId": "mfr-aldermoor",
+      "weight_kg": 128,
+      "value_usd": 118000
+    },
+    "carrierId": "car-coldlink",
+    "carrier": "ColdLink Temperature Controlled",
+    "carrierScac": "CLNK",
+    "origin": {
+      "siteId": "plant-01",
+      "code": "PLT1",
+      "name": "Aldermoor Durham Plant",
+      "type": "plant",
+      "city": "Durham",
+      "state": "NC",
+      "country": "US",
+      "hub_code": "PLT1",
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          -78.8986,
+          35.994
+        ]
+      }
+    },
+    "destination": {
+      "siteId": "dc-atl",
+      "code": "ATL",
+      "name": "Atlanta Distribution Center",
+      "type": "DC",
       "city": "Atlanta",
       "state": "GA",
       "country": "US",
-      "hub_code": "ATL"
+      "hub_code": "ATL",
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          -84.388,
+          33.749
+        ]
+      }
     },
-    "destination": {
-      "city": "CDMX",
-      "state": "Ciudad de México",
-      "country": "MX",
-      "hub_code": "MEX"
+    "estimated_delivery": {
+      "$date": "2026-07-16T11:00:00Z"
     },
-    "product": {
-      "sku": "CHEM-024",
-      "name": "Industrial Chemicals",
-      "category": "Chemical",
-      "weight_kg": 156.8,
-      "value_usd": 1100
+    "created_at": {
+      "$date": "2026-07-13T13:00:00Z"
     },
-    "carrier": "HazMat Transport",
-    "estimated_delivery": { "$date": "2025-11-01T14:00:00Z" },
-    "special_handling": ["hazardous", "regulated"],
-    "created_at": { "$date": "2025-10-27T07:15:00Z" }
+    "special_handling": [
+      "ambient_15_25c",
+      "cGDP_regulated"
+    ],
+    "core_version": "core-v1",
+    "core_source": "pinned"
   },
   {
-    "shipment_id": "LL-2025-010",
-    "status": "in_transit",
-    "priority": "economy",
+    "shipment_id": "PHM-2026-010",
+    "status": "delivered",
+    "priority": "standard",
+    "productId": "atorvastatin-20mg",
+    "product": {
+      "productId": "atorvastatin-20mg",
+      "gtin": "00399999012393",
+      "ndc": "99999012801",
+      "name": "Atorvastatin 20 mg tablets",
+      "genericName": "atorvastatin calcium",
+      "dosageForm": "tablet",
+      "storage": "ambient",
+      "category": "Pharmaceutical Oral Solids",
+      "temperature_range": "15–25 °C",
+      "manufacturerPartnerId": "mfr-aldermoor",
+      "weight_kg": 265,
+      "value_usd": 54000
+    },
+    "carrierId": "car-coldlink",
+    "carrier": "ColdLink Temperature Controlled",
+    "carrierScac": "CLNK",
     "origin": {
-      "city": "Chicago",
-      "state": "IL",
+      "siteId": "dc-dal",
+      "code": "DAL",
+      "name": "Dallas Distribution Center",
+      "type": "DC",
+      "city": "Dallas",
+      "state": "TX",
       "country": "US",
-      "hub_code": "ORD"
+      "hub_code": "DAL",
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          -96.797,
+          32.7767
+        ]
+      }
     },
     "destination": {
-      "city": "Monterrey",
-      "state": "Nuevo León",
-      "country": "MX",
-      "hub_code": "MTY"
+      "siteId": "dc-phx",
+      "code": "PHX",
+      "name": "Phoenix Distribution Center",
+      "type": "DC",
+      "city": "Phoenix",
+      "state": "AZ",
+      "country": "US",
+      "hub_code": "PHX",
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          -112.074,
+          33.4484
+        ]
+      }
     },
+    "estimated_delivery": {
+      "$date": "2026-07-10T16:00:00Z"
+    },
+    "created_at": {
+      "$date": "2026-07-08T08:00:00Z"
+    },
+    "special_handling": [
+      "ambient_15_25c",
+      "thermal_protected"
+    ],
+    "core_version": "core-v1",
+    "core_source": "pinned",
+    "actual_delivery": {
+      "$date": "2026-07-10T14:40:00Z"
+    }
+  },
+  {
+    "shipment_id": "PHM-2026-011",
+    "status": "delivered",
+    "priority": "standard",
+    "productId": "lisinopril-10mg",
     "product": {
-      "sku": "FURN-041",
-      "name": "Office Furniture",
-      "category": "Furniture",
-      "weight_kg": 95.2,
-      "value_usd": 750
+      "productId": "lisinopril-10mg",
+      "gtin": "00399999012386",
+      "ndc": "99999012701",
+      "name": "Lisinopril 10 mg tablets",
+      "genericName": "lisinopril",
+      "dosageForm": "tablet",
+      "storage": "ambient",
+      "category": "Pharmaceutical Oral Solids",
+      "temperature_range": "15–25 °C",
+      "manufacturerPartnerId": "mfr-brightwater",
+      "weight_kg": 190,
+      "value_usd": 38500
     },
-    "carrier": "Bulk Freight Solutions",
-    "estimated_delivery": { "$date": "2025-11-03T16:00:00Z" },
-    "created_at": { "$date": "2025-10-26T09:45:00Z" }
+    "carrierId": "car-skyline-air",
+    "carrier": "Skyline Air Freight",
+    "carrierScac": "SKYA",
+    "origin": {
+      "siteId": "plant-02",
+      "code": "PLT2",
+      "name": "Brightwater Indianapolis Plant",
+      "type": "plant",
+      "city": "Indianapolis",
+      "state": "IN",
+      "country": "US",
+      "hub_code": "PLT2",
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          -86.1581,
+          39.7684
+        ]
+      }
+    },
+    "destination": {
+      "siteId": "dc-clt",
+      "code": "CLT",
+      "name": "Charlotte Distribution Center",
+      "type": "DC",
+      "city": "Charlotte",
+      "state": "NC",
+      "country": "US",
+      "hub_code": "CLT",
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          -80.8431,
+          35.2271
+        ]
+      }
+    },
+    "estimated_delivery": {
+      "$date": "2026-07-09T17:00:00Z"
+    },
+    "created_at": {
+      "$date": "2026-07-08T11:30:00Z"
+    },
+    "special_handling": [
+      "ambient_15_25c"
+    ],
+    "core_version": "core-v1",
+    "core_source": "pinned",
+    "actual_delivery": {
+      "$date": "2026-07-09T16:15:00Z"
+    }
   }
 ]
